@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fullName, labelize, money, pct } from "./format";
+import { compactNumber, fullName, labelize, money, pct } from "./format";
 
 describe("format", () => {
   it("formats money as INR without inventing values", () => {
@@ -10,6 +10,13 @@ describe("format", () => {
 
   it("formats percent", () => {
     expect(pct(0.25)).toBe("25%");
+  });
+
+  it("formats compact numbers", () => {
+    expect(compactNumber(0)).toBe("0");
+    expect(compactNumber(null)).toBe("—");
+    expect(compactNumber(1500)).toMatch(/1\.5K|1\.5k/i);
+    expect(compactNumber(2500000)).toMatch(/2\.5M/i);
   });
 
   it("joins names", () => {

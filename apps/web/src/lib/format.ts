@@ -13,6 +13,14 @@ export function pct(value: number | null | undefined): string {
   return `${Math.round(value * 100)}%`;
 }
 
+export function compactNumber(value: number | null | undefined): string {
+  if (value == null || Number.isNaN(value)) return "—";
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
 export function fullName(first: string, last: string): string {
   return `${first} ${last}`.trim();
 }
