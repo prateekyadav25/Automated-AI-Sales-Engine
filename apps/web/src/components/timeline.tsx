@@ -25,7 +25,9 @@ export function Timeline({ entityType, entityId }: { entityType: string; entityI
           <span className="absolute -left-[27px] top-5 h-2.5 w-2.5 rounded-full bg-brand" />
           <div className="flex items-start justify-between gap-4">
             <p className="text-sm font-medium text-ink">{row.title}</p>
-            <p className="shrink-0 text-[11px] text-[var(--muted)]">{when(row.created_at)}</p>
+            <time dateTime={row.created_at} className="shrink-0 text-[11px] text-[var(--muted)]">
+              {when(row.created_at)}
+            </time>
           </div>
           <p className="mt-1 text-[11px] uppercase tracking-wide text-[var(--muted)]">
             {labelize(row.activity_type)} · {labelize(row.actor_type)}
