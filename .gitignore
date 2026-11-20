@@ -32,3 +32,6 @@ test-results
 .idea
 .vscode
 .cursor
+.npmrc
+.npm-global
+.npm-cache
