@@ -9,7 +9,13 @@ export function PublishedPostLink({
 }) {
   if (status !== "published" || !href?.startsWith("https://")) return null;
   return (
-    <a className={className} href={href} target="_blank" rel="noreferrer">
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View published post (opens in new tab)"
+    >
       View post
     </a>
   );
