@@ -22,6 +22,15 @@ export function CopilotDrawer({
     if (seed) setMessage(seed);
   }, [seed]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   async function ask() {
@@ -41,7 +50,12 @@ export function CopilotDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50">
       <button className="flex-1" onClick={onClose} aria-label="Close copilot" />
-      <aside className="glass-strong flex h-full w-full max-w-xl flex-col border-l">
+      <aside
+        className="glass-strong flex h-full w-full max-w-xl flex-col border-l"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Copilot intelligence"
+      >
         <div className="border-b border-[var(--line)] px-6 py-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-azure-600">Intelligence</p>
           <h2 className="text-xl font-semibold text-navy">Copilot</h2>
