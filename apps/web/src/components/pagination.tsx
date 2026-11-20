@@ -14,18 +14,18 @@ export function Pagination({
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (total <= pageSize) return null;
   return (
-    <div className="mt-4 flex items-center justify-between text-sm text-[var(--muted)]">
+    <nav className="mt-4 flex items-center justify-between text-sm text-[var(--muted)]" aria-label="Pagination">
       <p>
         {total} records · page {page} of {pages}
       </p>
       <div className="flex gap-2">
-        <Button variant="line" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        <Button variant="line" aria-label="Previous page" disabled={page <= 1} onClick={() => onPage(page - 1)}>
           Previous
         </Button>
-        <Button variant="line" disabled={page >= pages} onClick={() => onPage(page + 1)}>
+        <Button variant="line" aria-label="Next page" disabled={page >= pages} onClick={() => onPage(page + 1)}>
           Next
         </Button>
       </div>
-    </div>
+    </nav>
   );
 }
