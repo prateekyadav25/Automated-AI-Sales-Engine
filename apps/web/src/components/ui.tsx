@@ -30,15 +30,18 @@ export function Button({
 
 export function Field({
   label,
+  hint,
   children,
 }: {
   label: string;
+  hint?: string;
   children: ReactNode;
 }) {
   return (
     <label className="field">
       <span>{label}</span>
       {children}
+      {hint ? <span className="text-xs text-[var(--muted)]">{hint}</span> : null}
     </label>
   );
 }
