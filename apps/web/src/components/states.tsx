@@ -20,7 +20,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="panel empty">
+    <div className="panel empty" role="region" aria-label={title}>
       <h3>{title}</h3>
       <p>{body}</p>
       {action}
