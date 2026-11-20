@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 export function LoadingState({ label = "Loading" }: { label?: string }) {
   return (
-    <div className="panel p-8">
-      <div className="h-3 w-40 animate-pulse rounded bg-raised" />
-      <div className="mt-4 h-24 animate-pulse rounded-lg bg-raised" />
+    <div className="panel p-8" role="status" aria-live="polite">
+      <div className="h-3 w-40 animate-pulse rounded bg-raised" aria-hidden="true" />
+      <div className="mt-4 h-24 animate-pulse rounded-lg bg-raised" aria-hidden="true" />
       <p className="mt-4 text-sm text-[var(--muted)]">{label}…</p>
     </div>
   );
