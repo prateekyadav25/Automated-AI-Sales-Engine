@@ -13,7 +13,11 @@ export function Notice({
 }) {
   const icon = kind === "warn" ? "alert" : kind === "good" ? "check" : "spark";
   return (
-    <div className={`callout ${kind}`}>
+    <div
+      className={`callout ${kind}`}
+      role={kind === "warn" ? "alert" : "status"}
+      aria-live="polite"
+    >
       <Icon name={icon} />
       <div>
         <strong>{title}</strong>
