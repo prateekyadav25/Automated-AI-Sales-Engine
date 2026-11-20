@@ -168,7 +168,13 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
             <span>{trail[trail.length - 1]?.label ?? "Overview"}</span>
           </div>
           <div className="top-right">
-            <button className="searchbutton" onClick={() => setPalette(true)}>
+            <button
+              type="button"
+              className="searchbutton"
+              aria-label="Search navigation (Cmd+K or Ctrl+K)"
+              title="Quick find (Cmd+K)"
+              onClick={() => setPalette(true)}
+            >
               <Icon name="search" />
               <span>Find a page or record</span>
               <kbd>⌘ K</kbd>
