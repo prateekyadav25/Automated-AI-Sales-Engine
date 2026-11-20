@@ -65,13 +65,18 @@ export function CommandPalette({
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/50 px-4 pt-[12vh]">
       <div className="w-full max-w-2xl overflow-hidden rounded-lg border border-[var(--line)] bg-[#10151E] shadow-lift">
-        <input
-          autoFocus
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Find a page or record"
-          className="w-full border-b border-[var(--line)] bg-transparent px-5 py-4 text-sm outline-none"
-        />
+        <div className="flex items-center border-b border-[var(--line)] px-5">
+          <input
+            autoFocus
+            type="search"
+            aria-label="Find a page or record"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Find a page or record"
+            className="w-full bg-transparent py-4 text-sm outline-none"
+          />
+          <kbd className="rounded border border-[var(--line)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">ESC</kbd>
+        </div>
         <div className="max-h-80 overflow-auto p-2">
           {pages.map((item) => (
             <button
