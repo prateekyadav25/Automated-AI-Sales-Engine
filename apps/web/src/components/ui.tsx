@@ -50,7 +50,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   return (
     <input
       className={cn(
-        "input",
+        "input transition-colors duration-150",
         className,
       )}
       {...props}
@@ -62,7 +62,7 @@ export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
   return (
     <textarea
       className={cn(
-        "input",
+        "input transition-colors duration-150",
         className,
       )}
       {...props}
@@ -74,7 +74,7 @@ export function Select({ className, ...props }: SelectHTMLAttributes<HTMLSelectE
   return (
     <select
       className={cn(
-        "input",
+        "input transition-colors duration-150",
         className,
       )}
       {...props}
