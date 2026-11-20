@@ -25,6 +25,9 @@ export function ListToolbar({
   return (
     <div className="toolbar">
       <Input
+        type="search"
+        aria-label="Filter this list"
+        autoComplete="off"
         value={query}
         onChange={(e) => onQuery(e.target.value)}
         placeholder="Filter this list"
