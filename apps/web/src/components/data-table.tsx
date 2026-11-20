@@ -26,7 +26,8 @@ export function DataTable<T extends { id: string }>({
   const table = (
     <>
       <div className="table-wrap">
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-left text-sm" aria-label="Records table">
+          <caption className="sr-only">Records data table</caption>
           <thead className="sticky top-0 z-10 border-b border-[var(--line)] bg-[#101722] text-xs font-semibold text-[var(--meta)]">
             <tr>
               {columns.map((column) => (
