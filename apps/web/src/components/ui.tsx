@@ -22,7 +22,7 @@ export function Button({
   }[variant];
   return (
     <button
-      className={cn("btn", styles, className)}
+      className={cn("btn transition-all duration-150 active:translate-y-px", styles, className)}
       {...props}
     />
   );
