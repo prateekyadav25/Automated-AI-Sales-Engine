@@ -30,6 +30,10 @@
   --info-bg: #20354d;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   min-height: 100%;
