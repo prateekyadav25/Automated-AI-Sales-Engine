@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { Button } from "@/components/ui";
 
 export function MetricStrip({
@@ -118,6 +118,7 @@ export function ConfirmDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const titleId = useId();
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -128,11 +129,11 @@ export function ConfirmDialog({
   }, [open, onCancel]);
   if (!open) return null;
   return (
-    <div className="modal" role="dialog" aria-modal="true">
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <button className="modal-scrim" aria-label="Close" onClick={onCancel} />
       <div className="modal-card">
         <header className="modal-head">
-          <h2>{title}</h2>
+          <h2 id={titleId}>{title}</h2>
         </header>
         <div className="modal-body">
           <p>{body}</p>
