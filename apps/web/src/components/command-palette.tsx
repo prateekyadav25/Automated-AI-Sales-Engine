@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/icon";
 import { api } from "@agrayian/sdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -65,7 +66,8 @@ export function CommandPalette({
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/50 px-4 pt-[12vh]">
       <div className="w-full max-w-2xl overflow-hidden rounded-lg border border-[var(--line)] bg-[#10151E] shadow-lift">
-        <div className="flex items-center border-b border-[var(--line)] px-5">
+        <div className="flex items-center gap-3 border-b border-[var(--line)] px-5">
+          <Icon name="search" className="text-[var(--muted)]" />
           <input
             autoFocus
             type="search"
@@ -78,6 +80,9 @@ export function CommandPalette({
           <kbd className="rounded border border-[var(--line)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">ESC</kbd>
         </div>
         <div className="max-h-80 overflow-auto p-2">
+          {pages.length === 0 && hits.length === 0 ? (
+            <p className="px-3 py-4 text-sm text-[var(--muted)]">No matching pages or records.</p>
+          ) : null}
           {pages.map((item) => (
             <button
               key={item.href}
