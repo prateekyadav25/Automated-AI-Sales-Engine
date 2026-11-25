@@ -176,8 +176,8 @@ export function CheckField({
   ...props
 }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
-    <label className="flex items-center gap-2 text-sm text-ink">
-      <input type="checkbox" className="accent-[var(--brand)]" {...props} />
+    <label className="flex cursor-pointer select-none items-center gap-2 text-sm text-ink">
+      <input type="checkbox" className="h-4 w-4 rounded accent-[var(--brand)] focus-visible:outline-none" {...props} />
       {label}
     </label>
   );
