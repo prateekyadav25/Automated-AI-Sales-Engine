@@ -60,9 +60,18 @@ body {
   height: 10px;
 }
 
+*::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
 *::-webkit-scrollbar-thumb {
   background: #293346;
   border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
 }
 
 .panel {
