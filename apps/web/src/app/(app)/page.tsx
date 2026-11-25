@@ -145,9 +145,9 @@ export default function CommandCenterPage() {
         <h2>Revenue flow</h2>
         <Link className="btn" href="/flow">Inspect journey</Link>
       </div>
-      <div className="journey-lanes">
+      <div className="journey-lanes" role="navigation" aria-label="Revenue flow stages">
         {FLOW.map((lane) => (
-          <Link className="lane" href={lane.href} key={lane.name}>
+          <Link className="lane transition-colors duration-150" href={lane.href} key={lane.name}>
             <div className="name">{lane.name}</div>
             <div className="total num">{stopped ? "—" : String(pulse ? pulse[lane.field] : "—")}</div>
             <div className="lane-note">{stopped ? "Paused" : lane.note}</div>
