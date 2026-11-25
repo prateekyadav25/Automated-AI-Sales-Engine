@@ -6,6 +6,7 @@ export function LoadingState({ label = "Loading" }: { label?: string }) {
     <div className="panel p-8" role="status" aria-live="polite">
       <div className="h-3 w-40 animate-pulse rounded bg-raised" aria-hidden="true" />
       <div className="mt-4 h-24 animate-pulse rounded-lg bg-raised" aria-hidden="true" />
+      <div className="mt-3 h-3 w-28 animate-pulse rounded bg-raised" aria-hidden="true" />
       <p className="mt-4 text-sm text-[var(--muted)]">{label}…</p>
     </div>
   );
