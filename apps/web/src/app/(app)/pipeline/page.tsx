@@ -105,7 +105,7 @@ export default function PipelinePage() {
                 {cards.map((row) => {
                   const attention = !row.next_step;
                   return (
-                    <Link key={row.id} href={`/opportunities/${row.id}`} className="deal-card">
+                    <Link key={row.id} href={`/opportunities/${row.id}`} className="deal-card transition-colors duration-150 hover:border-[var(--line-strong)]">
                       <div className="upper">{row.probability}% probability</div>
                       <h3>{row.name}</h3>
                       <span className="amount num">{money(row.amount)}</span>
