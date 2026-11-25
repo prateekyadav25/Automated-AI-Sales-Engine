@@ -15,6 +15,7 @@ export default function DesignSystemPage() {
         nextHref="/screens"
         nextLabel="All page designs"
       />
+      <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Status pills &amp; actions</h2>
       <div className="mb-6 flex flex-wrap gap-2">
         <StatusPill tone="success">Completed</StatusPill>
         <StatusPill tone="review">Needs review</StatusPill>
@@ -23,6 +24,7 @@ export default function DesignSystemPage() {
         <Button>Primary action</Button>
         <Button variant="line">Secondary</Button>
       </div>
+      <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Feedback states</h2>
       <div className="grid gap-4 lg:grid-cols-2">
         <EmptyState title="Nothing here yet" body="The first action is to add a record. An empty list is not a zero metric." />
         <LoadingState label="Loading a record" />
