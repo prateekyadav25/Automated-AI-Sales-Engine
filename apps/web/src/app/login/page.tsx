@@ -57,12 +57,24 @@ export default function LoginPage() {
             <p className="muted" style={{ marginTop: 8 }}>Use your workspace credentials. Single sign-on is not configured.</p>
           </div>
           <Field label="Email">
-            <Input value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </Field>
           <Field label="Password">
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Input
+              type="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </Field>
-          {error ? <p className="tag bad">{error}</p> : null}
+          {error ? <p className="tag bad" role="alert">{error}</p> : null}
           <Button disabled={pending}>{pending ? "Signing in…" : "Sign in"}</Button>
         </form>
       </section>
