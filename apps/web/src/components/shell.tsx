@@ -207,12 +207,18 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
                 <option key={item}>{item}</option>
               ))}
             </select>
-            <a className="btn iconbtn" href="/automation/approvals" aria-label="Open decisions">
+            <a
+              className="btn iconbtn"
+              href="/automation/approvals"
+              aria-label="Open decisions"
+              title="Open approvals and decisions"
+            >
               <Icon name="bell" />
             </a>
             <button
               className="btn iconbtn"
               aria-label="Open contextual copilot"
+              title="Open contextual copilot"
               onClick={() => {
                 setSeed("");
                 setCopilot(true);
@@ -220,7 +226,7 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
             >
               <Icon name="spark" />
             </button>
-            <span className="avatar">{mark}</span>
+            <span className="avatar" title={user.name}>{mark}</span>
           </div>
         </header>
         <main className="content" id="main">
