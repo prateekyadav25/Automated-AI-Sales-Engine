@@ -97,13 +97,17 @@ export function Badge({
     ok: "good",
     blue: "info",
   };
-  return <span className={cn("tag", tones[tone])}>{children}</span>;
+  return <span className={cn("tag font-medium tracking-[0.01em]", tones[tone])}>{children}</span>;
 }
 
 export function Score({ value }: { value: number | null | undefined }) {
   if (value == null) return <span className="text-[var(--muted)]">—</span>;
   const tone = value >= 70 ? "ok" : value >= 45 ? "gold" : "rose";
-  return <Badge tone={tone}>{value}</Badge>;
+  return (
+    <span className="inline-flex tabular-nums" title={`Score: ${value}`}>
+      <Badge tone={tone}>{value}</Badge>
+    </span>
+  );
 }
 
 export function Drawer({
