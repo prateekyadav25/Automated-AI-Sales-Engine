@@ -78,6 +78,11 @@ body {
   @apply rounded-lg border;
   background: var(--card);
   border-color: var(--line);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.lane {
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .glass-strong {
