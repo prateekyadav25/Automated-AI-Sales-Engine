@@ -57,8 +57,9 @@ export function PageHeader({
       </div>
       <div className="ds-flex">
         {handoffHref && handoffLabel ? (
-          <Link className="btn" href={handoffHref}>
-            Next: {handoffLabel}
+          <Link className="btn transition-colors duration-150" href={handoffHref}>
+            <span>Next: {handoffLabel}</span>
+            <Icon name="chevron" />
           </Link>
         ) : null}
         {actions}
