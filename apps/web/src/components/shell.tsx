@@ -112,14 +112,23 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
               const open = current?.id === workspace.id;
               return (
                 <div key={workspace.id}>
-                  <a className={cn("nav-item", open && "active")} href={workspace.children[0]?.href ?? workspace.href}>
+                  <a
+                    className={cn("nav-item transition-colors duration-150", open && "active")}
+                    href={workspace.children[0]?.href ?? workspace.href}
+                    aria-expanded={open}
+                  >
                     <Icon name={WORKSPACE_ICON[workspace.id] ?? "document"} />
                     {workspace.label}
                   </a>
                   {open ? (
                     <div className="nav-sub">
                       {workspace.children.map((item) => (
-                        <a key={item.href} className={pathname === item.href ? "active" : ""} href={item.href}>
+                        <a
+                          key={item.href}
+                          className={cn("transition-colors duration-150", pathname === item.href && "active")}
+                          href={item.href}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                        >
                           {item.label}
                         </a>
                       ))}
