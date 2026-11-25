@@ -36,7 +36,10 @@ export function EmptyState({
 export function ErrorState({ message }: { message: string }) {
   return (
     <div className="rounded-lg border border-[var(--line)] bg-[var(--blocked-bg)] p-4 text-sm text-[var(--rose)]" role="alert" aria-live="assertive">
-      <p className="font-semibold">This could not be completed</p>
+      <p className="flex items-center gap-2 font-semibold">
+        <Icon name="alert" />
+        <span>This could not be completed</span>
+      </p>
       <p className="mt-1 text-[var(--muted)]">{message} Retry after the cause is clear. A provider timeout is reconciled before it is repeated.</p>
     </div>
   );
