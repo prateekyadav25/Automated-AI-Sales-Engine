@@ -166,12 +166,12 @@ export default function LeadsPage() {
       <Drawer open={open} title="Open a lead" onClose={() => setOpen(false)}>
         <form onSubmit={form.handleSubmit((values) => create.mutate(values))} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <Field label="First name"><Input {...form.register("first_name", { required: true })} /></Field>
-            <Field label="Last name"><Input {...form.register("last_name", { required: true })} /></Field>
+            <Field label="First name"><Input placeholder="Jane" {...form.register("first_name", { required: true })} /></Field>
+            <Field label="Last name"><Input placeholder="Doe" {...form.register("last_name", { required: true })} /></Field>
           </div>
-          <Field label="Email"><Input type="email" {...form.register("email")} /></Field>
-          <Field label="Company"><Input {...form.register("company_name")} /></Field>
-          <Field label="Title"><Input {...form.register("title")} /></Field>
+          <Field label="Email"><Input type="email" placeholder="name@company.com" {...form.register("email")} /></Field>
+          <Field label="Company"><Input placeholder="Acme Corp" {...form.register("company_name")} /></Field>
+          <Field label="Title"><Input placeholder="Head of Growth" {...form.register("title")} /></Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Status">
               <Select {...form.register("status")}>
