@@ -116,18 +116,18 @@ export default function AccountsPage() {
       )}
       <Drawer open={open} title="Open an account" onClose={() => setOpen(false)}>
         <form onSubmit={form.handleSubmit((values) => create.mutate(values))} className="space-y-4">
-          <Field label="Name"><Input {...form.register("name", { required: true })} /></Field>
+          <Field label="Name"><Input placeholder="Acme Corp" {...form.register("name", { required: true })} /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Industry"><Input {...form.register("industry")} /></Field>
-            <Field label="HQ country"><Input {...form.register("hq_country")} /></Field>
+            <Field label="Industry"><Input placeholder="B2B SaaS" {...form.register("industry")} /></Field>
+            <Field label="HQ country"><Input placeholder="United States" {...form.register("hq_country")} /></Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Website"><Input {...form.register("website")} /></Field>
-            <Field label="Domain"><Input {...form.register("domain")} /></Field>
+            <Field label="Website"><Input placeholder="https://acme.com" {...form.register("website")} /></Field>
+            <Field label="Domain"><Input placeholder="acme.com" {...form.register("domain")} /></Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Employees"><Input type="number" {...form.register("employee_count")} /></Field>
-            <Field label="Annual revenue"><Input {...form.register("annual_revenue")} /></Field>
+            <Field label="Employees"><Input type="number" placeholder="250" {...form.register("employee_count")} /></Field>
+            <Field label="Annual revenue"><Input placeholder="$10M" {...form.register("annual_revenue")} /></Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Ownership">
