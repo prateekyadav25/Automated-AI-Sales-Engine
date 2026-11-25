@@ -125,8 +125,8 @@ export default function ContactsPage() {
       <Drawer open={open} title="Add a committee member" onClose={() => setOpen(false)}>
         <form onSubmit={form.handleSubmit((values) => create.mutate(values))} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <Field label="First name"><Input {...form.register("first_name", { required: true })} /></Field>
-            <Field label="Last name"><Input {...form.register("last_name", { required: true })} /></Field>
+            <Field label="First name"><Input placeholder="Jane" {...form.register("first_name", { required: true })} /></Field>
+            <Field label="Last name"><Input placeholder="Doe" {...form.register("last_name", { required: true })} /></Field>
           </div>
           <Field label="Account">
             <Select {...form.register("account_id")}>
@@ -136,11 +136,11 @@ export default function ContactsPage() {
               ))}
             </Select>
           </Field>
-          <Field label="Email"><Input type="email" {...form.register("email")} /></Field>
-          <Field label="Title"><Input {...form.register("title")} /></Field>
+          <Field label="Email"><Input type="email" placeholder="name@company.com" {...form.register("email")} /></Field>
+          <Field label="Title"><Input placeholder="VP of Revenue" {...form.register("title")} /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Department"><Input {...form.register("department")} /></Field>
-            <Field label="Buying role"><Input {...form.register("buying_role")} /></Field>
+            <Field label="Department"><Input placeholder="Revenue Operations" {...form.register("department")} /></Field>
+            <Field label="Buying role"><Input placeholder="Champion" {...form.register("buying_role")} /></Field>
           </div>
           <CheckField label="Email consent" {...form.register("consent_email")} />
           <FormActions pending={create.isPending} onCancel={() => setOpen(false)} label="Add contact" />
