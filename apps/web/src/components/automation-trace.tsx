@@ -32,7 +32,7 @@ export function AutomationTrace({ entityType, entityId }: { entityType: string; 
           {open ? "Hide full trace" : "View Full Trace"}
         </Button>
         {open ? (
-          <pre className="mt-3 overflow-auto text-xs" data-testid="full-trace">
+          <pre className="mt-3 max-h-64 overflow-auto rounded-md border border-[var(--line)] bg-[#0d1118] p-3 text-xs text-[var(--muted)]" data-testid="full-trace">
             {full.isLoading ? "Loading trace…" : JSON.stringify(full.data ?? {}, null, 2)}
           </pre>
         ) : null}
@@ -64,7 +64,7 @@ export function AutomationTrace({ entityType, entityId }: { entityType: string; 
         {open ? "Hide full trace" : "View Full Trace"}
       </Button>
       {open ? (
-        <pre className="mt-3 overflow-auto text-xs" data-testid="full-trace">
+        <pre className="mt-3 max-h-64 overflow-auto rounded-md border border-[var(--line)] bg-[#0d1118] p-3 text-xs text-[var(--muted)]" data-testid="full-trace">
           {full.isLoading ? "Loading trace…" : JSON.stringify(full.data ?? {}, null, 2)}
         </pre>
       ) : null}
