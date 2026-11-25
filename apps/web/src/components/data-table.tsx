@@ -42,7 +42,7 @@ export function DataTable<T extends { id: string }>({
               <tr
                 key={row.id}
                 className={cn(
-                  "border-t border-[var(--line)] transition hover:bg-raised",
+                  "border-t border-[var(--line)] transition-colors duration-150 hover:bg-raised focus-within:bg-raised",
                   href ? "cursor-pointer" : "",
                 )}
                 onClick={(event) => {
