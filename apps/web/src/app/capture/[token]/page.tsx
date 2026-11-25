@@ -22,12 +22,12 @@ type PublicField = {
 };
 
 const DEFAULT_FIELDS: PublicField[] = [
-  { key: "first_name", label: "First name", type: "text", required: true, placeholder: "", options: [] },
-  { key: "last_name", label: "Last name", type: "text", required: true, placeholder: "", options: [] },
-  { key: "email", label: "Work email", type: "email", required: true, placeholder: "", options: [] },
-  { key: "phone", label: "Phone", type: "tel", required: false, placeholder: "", options: [] },
-  { key: "company_name", label: "Company", type: "text", required: false, placeholder: "", options: [] },
-  { key: "title", label: "Role", type: "text", required: false, placeholder: "", options: [] },
+  { key: "first_name", label: "First name", type: "text", required: true, placeholder: "Jane", options: [] },
+  { key: "last_name", label: "Last name", type: "text", required: true, placeholder: "Doe", options: [] },
+  { key: "email", label: "Work email", type: "email", required: true, placeholder: "name@company.com", options: [] },
+  { key: "phone", label: "Phone", type: "tel", required: false, placeholder: "+1 555 010 2000", options: [] },
+  { key: "company_name", label: "Company", type: "text", required: false, placeholder: "Acme Corp", options: [] },
+  { key: "title", label: "Role", type: "text", required: false, placeholder: "VP of Sales", options: [] },
   { key: "request_note", label: "What do you want?", type: "textarea", required: true, placeholder: "Describe what you want next.", options: [] },
   { key: "consent_email", label: "I agree to be contacted about this request.", type: "checkbox", required: true, placeholder: "", options: [] },
 ];
