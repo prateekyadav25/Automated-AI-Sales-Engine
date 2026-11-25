@@ -112,7 +112,7 @@ export default function TasksPage() {
               { key: "status", header: "Status", cell: (row) => <Badge tone={row.status === "done" ? "ok" : "gold"}>{labelize(row.status)}</Badge> },
               { key: "priority", header: "Priority", cell: (row) => labelize(row.priority) },
               { key: "source", header: "Source", cell: (row) => labelize(row.source) },
-              { key: "due", header: "Due", cell: (row) => when(row.due_at) },
+              { key: "due", header: "Due", cell: (row) => <span className="tabular-nums">{when(row.due_at)}</span> },
               {
                 key: "act",
                 header: "",
