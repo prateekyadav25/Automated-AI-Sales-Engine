@@ -33,8 +33,13 @@ export function ListToolbar({
         placeholder="Filter this list"
         className="max-w-sm"
       />
+      {query ? (
+        <Button type="button" variant="ghost" onClick={() => onQuery("")} aria-label="Clear filter">
+          Clear
+        </Button>
+      ) : null}
       {filterOptions && onFilter ? (
-        <Select value={filter} onChange={(e) => onFilter(e.target.value)} className="max-w-[200px]">
+        <Select aria-label="Filter by status" value={filter} onChange={(e) => onFilter(e.target.value)} className="max-w-[200px]">
           {filterOptions.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
