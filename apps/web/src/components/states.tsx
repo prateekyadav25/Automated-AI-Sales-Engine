@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icon";
 import type { ReactNode } from "react";
 
 export function LoadingState({ label = "Loading" }: { label?: string }) {
@@ -21,6 +22,9 @@ export function EmptyState({
 }) {
   return (
     <div className="panel empty" role="region" aria-label={title}>
+      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[#101722] text-[var(--muted)]">
+        <Icon name="file" />
+      </div>
       <h3>{title}</h3>
       <p>{body}</p>
       {action}
