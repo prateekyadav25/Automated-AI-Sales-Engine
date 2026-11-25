@@ -67,7 +67,7 @@ export default function ApprovalsPage() {
       />
       <div className="mb-4 max-w-xs">
         <Field label="Category">
-          <Select value={category} onChange={(event) => setCategory(event.target.value)}>
+          <Select aria-label="Filter approvals by category" value={category} onChange={(event) => setCategory(event.target.value)}>
             {["ALL", "SALES", "MARKETING", "CUSTOMER SUCCESS", "RENEWAL", "EXPANSION", "ADVOCACY"].map((item) => (
               <option key={item} value={item}>{item}</option>
             ))}
@@ -79,7 +79,7 @@ export default function ApprovalsPage() {
       ) : (
         <div className="space-y-3">
           {rows.map((row) => (
-            <article key={row.id} className="panel space-y-3 p-5">
+            <article key={row.id} className="panel space-y-3 p-5 transition-colors duration-150 hover:border-[var(--line-strong)]">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-sm text-ink">{row.title}</p>
