@@ -14,8 +14,8 @@ export function Pagination({
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (total <= pageSize) return null;
   return (
-    <nav className="mt-4 flex items-center justify-between text-sm text-[var(--muted)]" aria-label="Pagination">
-      <p>
+    <nav className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--muted)]" aria-label="Pagination">
+      <p className="tabular-nums">
         {total} records · page {page} of {pages}
       </p>
       <div className="flex gap-2">
