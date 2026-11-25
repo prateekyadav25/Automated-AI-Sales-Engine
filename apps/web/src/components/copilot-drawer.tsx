@@ -56,10 +56,15 @@ export function CopilotDrawer({
         aria-modal="true"
         aria-label="Copilot intelligence"
       >
-        <div className="border-b border-[var(--line)] px-6 py-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-azure-600">Intelligence</p>
-          <h2 className="text-xl font-semibold text-navy">Copilot</h2>
-          <p className="mt-1 text-sm text-[var(--muted)]">Uses approved tools only. It does not invent pipeline numbers.</p>
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-6 py-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-azure-600">Intelligence</p>
+            <h2 className="text-xl font-semibold text-navy">Copilot</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">Uses approved tools only. It does not invent pipeline numbers.</p>
+          </div>
+          <Button type="button" variant="ghost" onClick={onClose} aria-label="Close copilot drawer">
+            Close
+          </Button>
         </div>
         <div className="flex-1 overflow-auto px-6 py-5">
           {reply ? (
@@ -72,7 +77,13 @@ export function CopilotDrawer({
           )}
         </div>
         <div className="space-y-3 border-t border-[var(--line)] p-6">
-          <Textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />
+          <Textarea
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Ask about an account, deal risk, or draft copy…"
+            aria-label="Prompt for Copilot"
+          />
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={onClose}>
               Dismiss
