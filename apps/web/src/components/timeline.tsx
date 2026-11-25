@@ -22,10 +22,10 @@ export function Timeline({ entityType, entityId }: { entityType: string; entityI
     <ol className="relative space-y-3 border-l border-[var(--line)] pl-5">
       {rows.map((row) => (
         <li key={row.id} className="panel relative p-4">
-          <span className="absolute -left-[27px] top-5 h-2.5 w-2.5 rounded-full bg-brand" />
+          <span className="absolute -left-[27px] top-5 h-2.5 w-2.5 rounded-full bg-brand ring-4 ring-[var(--bg)]" aria-hidden="true" />
           <div className="flex items-start justify-between gap-4">
             <p className="text-sm font-medium text-ink">{row.title}</p>
-            <time dateTime={row.created_at} className="shrink-0 text-[11px] text-[var(--muted)]">
+            <time dateTime={row.created_at} className="shrink-0 text-[11px] tabular-nums text-[var(--muted)]">
               {when(row.created_at)}
             </time>
           </div>
