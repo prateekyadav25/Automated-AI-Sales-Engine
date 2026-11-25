@@ -29,7 +29,7 @@ export function Notice({
 
 export function Stats({ items }: { items: { name: string; value: string; note?: string }[] }) {
   return (
-    <div className="stats">
+    <div className="stats" role="region" aria-label="Key metrics">
       {items.map((item) => (
         <div className="stat" key={item.name}>
           <div className="stat-name">{item.name}</div>
