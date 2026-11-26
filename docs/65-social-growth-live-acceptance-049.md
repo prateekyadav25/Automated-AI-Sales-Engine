@@ -6,7 +6,7 @@ Date: 2026-11-07. Branch: `social-growth-047-hardening`, continued from `519aff4
 
 A real Meta account has not been verified. No post has been published. No permalink, insight value, GA4 row, or enquiry from a live post exists. Milestone 049 is complete only when those three things are true: a real account verified from provider results, one separately authorized post confirmed by a provider id and a read-back permalink, and the tracking path for that post checked with a real enquiry. None of those happened.
 
-The running demonstration was not restarted and was not migrated. Its Alembic version must stay `046`. Nothing was published, advertised, spent, emailed, or messaged. The branch was not pushed and was not merged.
+The running demonstration was not restarted and was not migrated for this report. Its Alembic version must stay `046`. Nothing was published, advertised, spent, emailed, or messaged. The branch was later pushed to `origin` at `55fa4eb` and has not been merged.
 
 ## 1. Real Meta connection status
 
@@ -84,7 +84,7 @@ Blockers:
 - No dedicated `TOKEN_ENCRYPTION_KEY` on staging. A stored token would be encrypted with the application secret.
 - No operator authorization for token verification, history import, insights, GA4, or any of the three posts.
 - No GA4 credentials.
-- The feature branch is one or more commits ahead of `origin/social-growth-047-hardening` and is not on `OHA2025g/Sales_Engine`. Do not push without an explicit yes. The earlier push to `sales-engine` was denied for this GitHub user.
+- `social-growth-047-hardening` is on `origin` at `55fa4eb` and is not merged. It is not on `OHA2025g/Sales_Engine`. The earlier push to that remote was denied for this GitHub user.
 
 Known defects that do not block a future live Meta test:
 

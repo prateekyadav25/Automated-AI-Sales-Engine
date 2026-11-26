@@ -13,12 +13,13 @@ from sqlalchemy import select
 from app.core.config import get_settings
 from app.core.logging import redact_text
 from app.db.session import get_session
-from app.models.growth import GrowthPublication
+from app.models.growth import GrowthCreative, GrowthPublication
 from app.models.identity import AuditLog
 from app.providers.meta_growth import MetaGrowthClient
 from app.services.growth import publisher
-from app.services.growth.acceptance import deployment_preflight, overview
+from app.services.growth.acceptance import authorize, deployment_preflight, overview
 from app.services.growth.accounts import account_out, connect_account
+from app.services.growth.governance import request_publish_approval
 from app.services.growth.video import VideoUnavailable, tools
 from tests.growth_support import FakeGraph, ok, user
 from tests.test_growth_publishing import IG, PAGE, _client, _instagram_routes, _ready
@@ -65,6 +66,14 @@ def test_preflight_stays_blocked_without_https_or_a_meta_app() -> None:
     assert report["status"] == "blocked"
     assert report["publish_mode"] == "disabled"
     assert report["ads_mode"] in {"disabled", "mock"}
+    checks = {item["key"]: item["status"] for item in report["checks"]}
+    assert checks["public_api_base_url"] == "missing"
+    assert checks["meta_app"] == "missing"
+    assert checks["token_encryption_key"] == "missing"
+    assert checks["facebook_page"] == "missing"
+    assert checks["instagram_account"] == "missing"
+    assert checks["publish_mode"] == "held"
+    assert checks["ads_mode"] == "ready"
     assert any("BLOCKED BY CONFIGURATION" in item for item in report["blockers"])
     assert "EAA" not in json.dumps(report)
 
@@ -155,5 +164,39 @@ def test_one_scripted_instagram_reel_is_not_live_and_does_not_enable_publishing(
         assert publisher.publish_due(db, tenant_id=admin.tenant_id) == 0
         assert _mode() == before
     finally:
+        db.rollback()
+        db.close()
+
+
+def test_one_exact_approval_does_not_publish_another_due_item(client: TestClient, monkeypatch) -> None:
+    _ = client
+    before = _mode()
+    monkeypatch.setattr(get_settings(), "social_growth_publish_mode", "live")
+    db = get_session()
+    try:
+        admin, account, items = _ready(db, monkeypatch, grant=False, count=2)
+        authorize(db, tenant_id=admin.tenant_id, actor_id=admin.id, step_key="instagram_image", note="One Instagram image only.")
+        first, second = items
+        creative = db.get(GrowthCreative, first.creative_id)
+        assert creative is not None
+        approval = request_publish_approval(db, tenant_id=admin.tenant_id, actor_id=admin.id, item=first, creative=creative, account=account)
+        approval.status = "approved"
+        db.flush()
+        opened: list[str] = []
+
+        def opened_client(_db, _account):
+            opened.append(str(_account.id))
+            return _client(_instagram_routes(FakeGraph()))
+
+        monkeypatch.setattr("app.services.growth.publisher.live_client", opened_client)
+        assert publisher.publish_due(db, tenant_id=admin.tenant_id) == 1
+        db.refresh(second)
+        assert second.status == "scheduled"
+        assert second.publication_id is None
+        assert "approve" in (second.blocker or "").lower()
+        assert opened == [str(account.id)]
+        assert db.scalar(select(GrowthPublication).where(GrowthPublication.calendar_item_id == second.id)) is None
+    finally:
+        monkeypatch.setattr(get_settings(), "social_growth_publish_mode", before)
         db.rollback()
         db.close()

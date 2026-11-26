@@ -58,7 +58,7 @@ services:
       S3_BUCKET: agrayian
       CORS_ORIGINS: http://localhost:${AGRAYIAN_WEB_PORT:-3000},http://127.0.0.1:${AGRAYIAN_WEB_PORT:-3000}
       WEB_APP_ORIGIN: http://localhost:${AGRAYIAN_WEB_PORT:-3000}
-      PUBLIC_API_BASE_URL: http://localhost:${AGRAYIAN_API_PORT:-8000}
+      PUBLIC_API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8002}
       GOOGLE_REDIRECT_URI: http://localhost:${AGRAYIAN_API_PORT:-8000}/api/v1/integrations/google/callback
       SEED_DEMO: ${SEED_DEMO:-true}
       CHANNEL_SEARCH_BACKGROUND: "true"

@@ -1,0 +1,17 @@
+{
+  "name": "Northstar — Business Automation Campaign",
+  "budget": "500",
+  "operating_plan_id": "dcc0d4e9-578c-4e62-b8c7-06c213ca1f96",
+  "creative_version_id": "fa98fe70-ba42-463e-8ed2-373159da8c02",
+  "audience": "Indian SME decision-makers: business owners, operations managers and IT decision-makers",
+  "geography": "IN",
+  "timezone": "Asia/Kolkata",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-15",
+  "currency": "INR",
+  "headline": "Simplify Business Operations",
+  "body": "Northstar automates approvals, data entry and routine reports so teams spend less time on manual work. Request a Demo.",
+  "call_to_action": "LEARN_MORE",
+  "asset_ref": "http://localhost:8032/api/v1/public/media/pO9cAeAJAzG8MpM9TsgNgLRjcAUdKfeEQZCq5egXucY",
+  "notes": "Jury demonstration proposal in the disposable social copy. META_ADS_MODE=disabled, no Meta ad account is connected, and the campaign is not activated."
+}

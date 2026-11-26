@@ -4,7 +4,9 @@
 #   docker compose -p agrayian-staging -f docker-compose.staging.yml up -d --build
 #
 # Publishing, insights, ads, email, and GA4 stay disabled. There is no public
-# HTTPS endpoint in this file. Do not point it at the demo database.
+# HTTPS endpoint in this file. A running Quick Tunnel writes a gitignored
+# override at infra/cloudflared/run/public-urls.compose.yml. These literals
+# stay on localhost. Do not point this file at the demo database.
 
 name: agrayian-staging
 

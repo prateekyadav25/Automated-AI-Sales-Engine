@@ -58,6 +58,8 @@ class Settings(BaseSettings):
     google_cse_cx: str = ""
     channel_search_apify_actor: str = "apify/google-search-scraper"
     discovery_provider: str = "mock"
+    live_demo_enabled: bool = False
+    live_demo_candidates_path: str = ""
     linkedin_access_token: str = ""
     linkedin_ad_account_id: str = ""
     linkedin_ads_mode: str = "mock"

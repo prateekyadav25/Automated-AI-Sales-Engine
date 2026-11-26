@@ -1,0 +1,357 @@
+{
+  "icp_id": "7e572b26-2e25-4c45-9787-e8288279d7bd",
+  "products": {
+    "NS-MCO": "00578946-040d-43de-950a-7c2f9878b221",
+    "NS-CMA": "64041947-65a5-477c-9ad6-504043b9bf15",
+    "NS-SD": "f344be2d-fdf7-49f7-8cab-4d1c008dfc51"
+  },
+  "markets": [
+    "e5d7de96-6490-499a-8cc0-6d4e65d7a93c",
+    "2414ade9-06a2-426b-b53d-403f6bf70096"
+  ],
+  "bluepeak_account_id": "dbd22e0a-fead-491a-b378-277e491912fc",
+  "fact_ids": [
+    "1c5ac3e5-d52b-4998-a42c-30a3c071ce0f",
+    "401639c6-9959-4bdf-93af-b656f483ec7a",
+    "36ed6d61-4ec8-48c3-810c-e99b0060ba80",
+    "61ee7886-3342-4263-a0a7-f58b5a062efa"
+  ],
+  "growth_accounts": {
+    "instagram": "6af8df8e-2b64-400c-8bcc-b5ee907d322b",
+    "facebook": "dd1877c8-498d-483a-8cba-5c129f7953b6"
+  },
+  "form_key_id": "9e2f1af2-1adc-4281-a52a-7cb5eadfbe77",
+  "image_slot_id": "5b2dc069-1f63-44c9-a9e8-ac1e74bc5765",
+  "reel_slot_id": "e177aa31-ffee-4572-bc2a-890656aa61e3",
+  "facebook_slot_id": "1ea11229-39a2-4916-93da-0512b6eae083",
+  "image_creative_id": "106b8bdf-fd0d-4618-95a3-98e6b9843ecc",
+  "image_status": "approved",
+  "reel_creative_id": "ef62b3d9-ca6c-4f95-b49a-2bb0868a8e0f",
+  "reel_status": "approved",
+  "pending_creative_id": "ca73390f-b911-4204-9356-09b22c2c7c47",
+  "pending_status": "needs_review",
+  "tracking_link": "http://localhost:8022/api/v1/public/r/IDXxVWe-ng2dEIEe",
+  "schedule_result": {
+    "status": "scheduled",
+    "authorization": "approval",
+    "detail": "No execution grant covers this platform. A person must approve this post in the decision inbox.",
+    "approval_id": "df1d5c09-5a5f-4023-ab28-4337def11ce2",
+    "planned_for": "2026-11-23T13:30:00+00:00"
+  },
+  "publish_attempt": {
+    "status": "scheduled",
+    "detail": "ENABLE_SOCIAL_GROWTH is off for this workspace. Nothing was published.",
+    "published": false
+  },
+  "lead_id": "c60d3c2e-3c35-461f-9fcc-19eb5ed5f492",
+  "assessment": {
+    "lead_id": "c60d3c2e-3c35-461f-9fcc-19eb5ed5f492",
+    "identity": "resolved",
+    "facts": [
+      {
+        "facet": "industry",
+        "fact_class": "self_reported",
+        "value": "logistics",
+        "relation": "match",
+        "source": "profile",
+        "excerpt": "logistics"
+      },
+      {
+        "facet": "employees",
+        "fact_class": "self_reported",
+        "value": "350",
+        "relation": "inside_range",
+        "source": "profile",
+        "excerpt": "350"
+      },
+      {
+        "facet": "geography",
+        "fact_class": "self_reported",
+        "value": "India",
+        "relation": "present",
+        "source": "profile",
+        "excerpt": "India"
+      },
+      {
+        "facet": "persona",
+        "fact_class": "self_reported",
+        "value": "Head of IT",
+        "relation": "present",
+        "source": "profile",
+        "excerpt": "Head of IT"
+      },
+      {
+        "facet": "business_need",
+        "fact_class": "unknown",
+        "value": "",
+        "relation": "unknown",
+        "source": "profile",
+        "excerpt": ""
+      },
+      {
+        "facet": "agreed_next_step",
+        "fact_class": "unknown",
+        "value": "",
+        "relation": "unknown",
+        "source": "profile",
+        "excerpt": ""
+      },
+      {
+        "facet": "authority",
+        "fact_class": "unknown",
+        "value": "",
+        "relation": "unknown",
+        "source": "profile",
+        "excerpt": ""
+      },
+      {
+        "facet": "timing",
+        "fact_class": "unknown",
+        "value": "",
+        "relation": "unknown",
+        "source": "profile",
+        "excerpt": ""
+      },
+      {
+        "facet": "budget",
+        "fact_class": "unknown",
+        "value": "",
+        "relation": "unknown",
+        "source": "profile",
+        "excerpt": ""
+      }
+    ],
+    "coverage_known": 4,
+    "coverage_required": 5,
+    "confidence": "limited",
+    "response_eligible": true,
+    "outbound_eligible": false,
+    "meeting_eligible": false,
+    "sales_qualified": false,
+    "not_a_fit": false,
+    "next_action": "acknowledge",
+    "rules_version": "heuristics-v2",
+    "evidence_ids": [
+      "f653c514-7523-4409-b705-0735419d97ba",
+      "ee216ba6-64b9-44f9-bd75-55a0b0da0113",
+      "c45d6357-b773-4982-8637-4b8b0f0f3446",
+      "c9e20d38-ec5d-4d8c-b564-b040406dd7e0"
+    ]
+  },
+  "qualification": {
+    "sales_qualified": true,
+    "opportunity_id": "422283e5-b0ec-4e20-9756-a75b80cfadf2",
+    "next_action": "handoff_opportunity"
+  },
+  "opportunity_id": "422283e5-b0ec-4e20-9756-a75b80cfadf2",
+  "contact_id": "ed104805-62c0-453a-b94d-6676f8921774",
+  "quote_id": "fb5b0b2a-18f3-4ca0-b026-071dd5f5773a",
+  "acceptance": {
+    "id": "fb5b0b2a-18f3-4ca0-b026-071dd5f5773a",
+    "status": "accepted",
+    "version": 1,
+    "acceptance_id": "2e34e9d7-98e6-4090-b9b4-ca6fbac954ee",
+    "review_state": "recorded",
+    "source": "manual",
+    "customer_created": false
+  },
+  "close_won": {
+    "opportunity_id": "422283e5-b0ec-4e20-9756-a75b80cfadf2",
+    "account_id": "dbd22e0a-fead-491a-b378-277e491912fc",
+    "stage": "closed_won",
+    "quote_id": "fb5b0b2a-18f3-4ca0-b026-071dd5f5773a",
+    "quote_version": 1,
+    "quote_status": "accepted",
+    "currency": "INR",
+    "subtotal": "2250000.00",
+    "total": "2522250.00",
+    "discount_pct": 5,
+    "tax_pct": 18,
+    "customer_facing_name": "Managed Cloud Operations; Cloud Migration Assessment",
+    "offer_label": "Bluepeak cloud move",
+    "sku": "NS-MCO; NS-CMA",
+    "scope_text": "Managed Cloud Operations for three warehouse sites, plus a one-time Cloud Migration Assessment.",
+    "terms": "Fictional sample terms for the jury demo. Net 30.",
+    "billing_cadence": "annual",
+    "service_start": "2026-12-05",
+    "service_end": "2027-12-05",
+    "valid_until": "2026-12-12T15:52:21.665069Z",
+    "acceptance_source": "manual",
+    "acceptance_review": "recorded",
+    "acceptance_relationship": "economic_buyer",
+    "acceptance_evidence": "Sample acceptance recorded by the operator for the fictional jury demo. No signature provider is connected.",
+    "provider_verified": false,
+    "blockers": [],
+    "ready": false,
+    "won": true,
+    "purchase_status": "won",
+    "payment_status": "",
+    "customer_id": "dc5b0ae3-0bd1-4acb-888a-e54eae780e67",
+    "customer_status": "onboarding",
+    "activated": false,
+    "onboarding_plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+    "onboarding_status": "open",
+    "onboarding_next_action": "Product setup is pending. This step does not provision a service.",
+    "onboarding_blocker": "Product setup",
+    "task_id": "a529496d-0bf7-4121-8e21-beeedd862410",
+    "task_status": "open",
+    "owner_id": "24f37c5f-aa7c-4e29-9846-ca0a07e0debf",
+    "owner_name": "Karan Mehta",
+    "missing_information": [],
+    "fixture": true,
+    "external_block": "Quote delivery, payment, and provisioning stay outside this demonstration. Nothing was sent.",
+    "external_released": false,
+    "checklist": [
+      {
+        "id": "508d6cbf-cefd-488b-8b4d-906661080229",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "information.billing",
+        "step": "information",
+        "title": "Billing contact email",
+        "status": "reviewed",
+        "required": true,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "",
+        "next_action": "Billing contact is recorded on the quote.",
+        "due_date": null,
+        "evidence": "Copied from the accepted quote. Not provider-verified.",
+        "review_state": "reviewed",
+        "waiver_reason": "",
+        "provenance": "fixture"
+      },
+      {
+        "id": "a943509b-4a78-487b-a4c1-aa700c1bba7a",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "information.service_dates",
+        "step": "information",
+        "title": "Service dates",
+        "status": "reviewed",
+        "required": true,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "",
+        "next_action": "Service dates are recorded on the quote.",
+        "due_date": "2027-12-05",
+        "evidence": "Copied from the accepted quote. Not provider-verified.",
+        "review_state": "reviewed",
+        "waiver_reason": "",
+        "provenance": "fixture"
+      },
+      {
+        "id": "4d8de7e5-043c-486f-b903-9ddf2f78ed7b",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "information.cadence",
+        "step": "information",
+        "title": "Billing cadence",
+        "status": "reviewed",
+        "required": true,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "",
+        "next_action": "Billing cadence is recorded. It does not renew the purchase.",
+        "due_date": null,
+        "evidence": "Cadence annual is recorded. The purchased kind is not a renewable term.",
+        "review_state": "reviewed",
+        "waiver_reason": "",
+        "provenance": "fixture"
+      },
+      {
+        "id": "fa566715-a7da-495f-beac-6cdccd5ee8bd",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "setup.access",
+        "step": "setup",
+        "title": "Product setup",
+        "status": "pending",
+        "required": true,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "4d8de7e5-043c-486f-b903-9ddf2f78ed7b",
+        "next_action": "Product setup is pending. This step does not provision a service.",
+        "due_date": null,
+        "evidence": "",
+        "review_state": "",
+        "waiver_reason": "",
+        "provenance": ""
+      },
+      {
+        "id": "d8695fd8-694d-44d4-868b-dedaf57aca07",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "delivery.verify",
+        "step": "delivery",
+        "title": "Delivery verification",
+        "status": "pending",
+        "required": true,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "fa566715-a7da-495f-beac-6cdccd5ee8bd",
+        "next_action": "Delivery stays unverified until evidence is reviewed. A due date does not prove delivery.",
+        "due_date": null,
+        "evidence": "",
+        "review_state": "",
+        "waiver_reason": "",
+        "provenance": ""
+      },
+      {
+        "id": "b18e1cb7-a20f-4693-8152-7cb5178e73f6",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "completion.gate",
+        "step": "completion",
+        "title": "Onboarding completion",
+        "status": "blocked",
+        "required": true,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "d8695fd8-694d-44d4-868b-dedaf57aca07",
+        "next_action": "Complete onboarding only after required steps are reviewed or waived.",
+        "due_date": null,
+        "evidence": "",
+        "review_state": "",
+        "waiver_reason": "",
+        "provenance": ""
+      },
+      {
+        "id": "4565b3f2-1e2e-4897-9a8e-c4f623ca9447",
+        "plan_id": "3516a789-144c-421e-8cdd-0a4e45ca22e3",
+        "purchase_id": "e61db6eb-e020-4661-8434-b585fc6ab486",
+        "template_key": "notes.optional",
+        "step": "notes",
+        "title": "Additional customer notes",
+        "status": "pending",
+        "required": false,
+        "owner_name": "Karan Mehta",
+        "depends_on_id": "",
+        "next_action": "Optional. This does not block completion.",
+        "due_date": null,
+        "evidence": "",
+        "review_state": "",
+        "waiver_reason": "",
+        "provenance": ""
+      }
+    ],
+    "decided_at": "2026-11-21T15:52:21.770246Z",
+    "reversal_reason": "",
+    "note": "This decision does not send a quote, collect payment, sign a contract, or provision a service."
+  },
+  "pipeline": [
+    {
+      "account": "Kestrel Auto Components",
+      "lead_id": "ee62a21f-bb12-433c-8f12-d2d7b40b4d34",
+      "opportunity_id": "30636dce-f38b-47b7-b3b0-12889960ab9e"
+    },
+    {
+      "account": "Orbit Cold Chain",
+      "lead_id": "b33ee0fe-5379-42f4-b7b0-00584eca001c",
+      "opportunity_id": "ca778712-0a25-4cb3-b56a-058bca7f817c"
+    },
+    {
+      "account": "Tidewater Freight",
+      "lead_id": "47e96b0d-5d51-45ea-a976-f1b20624185a",
+      "opportunity_id": "805d3dbf-e055-4aa5-9e6a-6c0236ff1fc8"
+    },
+    {
+      "account": "Saffron Retail Stores",
+      "lead_id": "eeec975f-5410-4bb3-a946-0a7f1ac84d5e"
+    }
+  ]
+}

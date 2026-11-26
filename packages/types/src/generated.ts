@@ -173,6 +173,13 @@ export type GeneratedPaths = {
   "/api/v1/lifecycle/voice-scripts": "get, post";
   "/api/v1/lifecycle/voice-scripts/{script_id}/publish/{version_id}": "post";
   "/api/v1/lifecycle/voice-scripts/{script_id}/versions": "post";
+  "/api/v1/live-demo/commercial": "get";
+  "/api/v1/live-demo/discovery/test-candidates": "post";
+  "/api/v1/live-demo/email-readiness": "get";
+  "/api/v1/live-demo/leads/{lead_id}/journey": "get";
+  "/api/v1/live-demo/mailbox/sync": "post";
+  "/api/v1/live-demo/mailbox/verify": "post";
+  "/api/v1/live-demo/sales/context": "get";
   "/api/v1/market": "get, post";
   "/api/v1/market/desk/signals": "get";
   "/api/v1/market/desk/triggers": "get";
@@ -244,6 +251,9 @@ export type GeneratedPaths = {
   "/api/v1/site-signals/cohort": "post";
   "/api/v1/site-signals/profile": "post";
   "/api/v1/site-signals/status": "post";
+  "/api/v1/social-growth/acceptance": "get";
+  "/api/v1/social-growth/acceptance/preflight": "get";
+  "/api/v1/social-growth/acceptance/{step_key}/authorize": "post";
   "/api/v1/social-growth/accounts": "get, post";
   "/api/v1/social-growth/accounts/fixture": "post";
   "/api/v1/social-growth/accounts/{account_id}": "patch";
@@ -320,11 +330,12 @@ export type GeneratedPaths = {
   "/ready": "get";
 };
 
-export const generatedPathCount = 318;
+export const generatedPathCount = 328;
 export const generatedSchemaNames = [
   "AbmIn",
   "AbmOut",
   "AcceptIn",
+  "AcceptanceIn",
   "AcceptanceReviewIn",
   "AccountContextOut",
   "AccountIn",
@@ -385,6 +396,13 @@ export const generatedSchemaNames = [
   "CohortIn",
   "CohortOut",
   "CohortSignalOut",
+  "CommercialAcceptanceOut",
+  "CommercialCustomerOut",
+  "CommercialOnboardingOut",
+  "CommercialOpportunityOut",
+  "CommercialPurchaseOut",
+  "CommercialQuoteOut",
+  "CommercialRecordOut",
   "CommercialViewOut",
   "CompetitorsIn",
   "ConnectorOut",
@@ -421,6 +439,7 @@ export const generatedSchemaNames = [
   "EmailDraftRequest",
   "EmailDraftResponse",
   "EmailMessageOut",
+  "EmailReadinessOut",
   "EnrollIn",
   "EnrollmentOut",
   "EntityAutomationOut",
@@ -447,6 +466,7 @@ export const generatedSchemaNames = [
   "Envelope_ChannelSearchOut_",
   "Envelope_ChannelSearchStatusOut_",
   "Envelope_CohortOut_",
+  "Envelope_CommercialRecordOut_",
   "Envelope_CommercialViewOut_",
   "Envelope_ContactOut_",
   "Envelope_ContentDraftOut_",
@@ -462,6 +482,7 @@ export const generatedSchemaNames = [
   "Envelope_DiscoveryRunOut_",
   "Envelope_DograhBrowserTestOut_",
   "Envelope_EmailDraftResponse_",
+  "Envelope_EmailReadinessOut_",
   "Envelope_EnrollmentOut_",
   "Envelope_EntityAutomationOut_",
   "Envelope_EntityMappingOut_",
@@ -480,10 +501,15 @@ export const generatedSchemaNames = [
   "Envelope_KPIOut_",
   "Envelope_KnowledgeSourceDetail_",
   "Envelope_KnowledgeUploadResponse_",
+  "Envelope_LeadJourneyOut_",
   "Envelope_LeadOut_",
   "Envelope_LeadScoreOut_",
   "Envelope_LifecycleOverview_",
+  "Envelope_LiveDiscoveryOut_",
+  "Envelope_LiveSalesContextOut_",
   "Envelope_LoginResponse_",
+  "Envelope_MailboxSyncOut_",
+  "Envelope_MailboxVerifyOut_",
   "Envelope_MarketOut_",
   "Envelope_MarketOverview_",
   "Envelope_MeetingCaptureOut_",
@@ -620,8 +646,15 @@ export const generatedSchemaNames = [
   "InboxSimulateOut",
   "IntegrationAccountOut",
   "InviteIn",
+  "JourneyActionOut",
   "JourneyContinueOut",
   "JourneyControlOut",
+  "JourneyLeadOut",
+  "JourneyMeetingOut",
+  "JourneyMessageOut",
+  "JourneyRecommendationOut",
+  "JourneyScoreOut",
+  "JourneyStateOut",
   "KPIOut",
   "KnowledgeHit",
   "KnowledgeSourceDetail",
@@ -630,12 +663,21 @@ export const generatedSchemaNames = [
   "LeadAssigneeOut",
   "LeadFormIn",
   "LeadIn",
+  "LeadJourneyOut",
   "LeadOut",
   "LeadScoreOut",
   "LifecycleLaneOut",
   "LifecycleOverview",
+  "LiveDiscoveryIn",
+  "LiveDiscoveryOut",
+  "LiveIcpOut",
+  "LivePlanOut",
+  "LiveProductOut",
+  "LiveSalesContextOut",
   "LoginRequest",
   "LoginResponse",
+  "MailboxSyncOut",
+  "MailboxVerifyOut",
   "MarketIn",
   "MarketOut",
   "MarketOverview",
@@ -690,6 +732,7 @@ export const generatedSchemaNames = [
   "QuoteLineIn",
   "QuoteLineOut",
   "QuoteOut",
+  "ReadinessCheckOut",
   "ReadinessOut",
   "ReferralIn",
   "ReferralOut",
@@ -701,6 +744,7 @@ export const generatedSchemaNames = [
   "RollbackIn",
   "SalesQualificationIn",
   "SalesQualificationOut",
+  "ScoreFactorOut",
   "SearchHit",
   "SearchOut",
   "SellerProfileIn",

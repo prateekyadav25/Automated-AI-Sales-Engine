@@ -667,6 +667,9 @@ class MetaAdsProvider:
         }
         if include_budget:
             payload["daily_budget"] = self._daily_budget_amount(client, budget)
+        else:
+            # Meta requires this when the campaign does not own the budget (ad-set budgets).
+            payload["is_adset_budget_sharing_enabled"] = "false"
         try:
             response = client.post(
                 f"{graph_base()}/act_{self._account}/campaigns",

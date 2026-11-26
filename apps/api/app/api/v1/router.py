@@ -15,6 +15,7 @@ from app.api.v1 import (
     integrations,
     journeys,
     lifecycle,
+    live_demo,
     market,
     ml,
     operating_plans,
@@ -58,3 +59,4 @@ api_router.include_router(ml.router)
 api_router.include_router(pilot.router)
 api_router.include_router(providers.router)
 api_router.include_router(workflow.router)
+api_router.include_router(live_demo.router)

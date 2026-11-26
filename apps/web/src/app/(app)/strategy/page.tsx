@@ -23,7 +23,7 @@ export default function StrategyPage() {
   });
   const markets = useQuery({
     queryKey: ["markets"],
-    queryFn: async () => (await api<Market[]>("/api/v1/markets")).data ?? [],
+    queryFn: async () => (await api<Market[]>("/api/v1/market")).data ?? [],
     enabled: can("markets.read"),
   });
   const save = useMutation({

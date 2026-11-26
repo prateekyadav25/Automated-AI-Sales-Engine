@@ -10,6 +10,7 @@ export type Envelope<T> = {
 export type TokenUser = {
   id: string;
   tenant_id: string;
+  tenant_name?: string;
   email: string;
   name: string;
   roles: string[];

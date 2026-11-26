@@ -2,7 +2,11 @@
 
 ## CURRENT PHASE
 
-2026-11-07: Milestone 049 is partially complete and **BLOCKED BY CONFIGURATION**. No Meta account was verified, no post was published, and no live attribution was recorded. Doc 65 states the blockers and the exact HTTPS setup that was not performed. Doc 66 plans Meta Ads and does not start it. Isolated staging remains the only place those checks may run. The demonstration is still Alembic `046`. Paid activation and reporting, and SEO, remain open. The sales engine is not finished.
+2026-11-18: Milestone 049C hosts staging through Cloudflare Quick Tunnels on this computer. The capture site and the media/tracking gateway are separate localhost filters. Their `trycloudflare.com` addresses last only while the tunnels run and are not stored in Git. The dashboard is not on the public internet. Publishing, insights, GA4, and ads stay disabled. Staging is Alembic `048`. The demonstration database is Alembic `046`. Meta app credentials, the token encryption key, the Page, the Instagram account, and a sign-in operator are still missing on staging. Doc 68. The sales engine is not finished.
+
+2026-11-17: Milestone 049B remains **BLOCKED BY CONFIGURATION**. Staging is Alembic `048` and has no public HTTPS hostname, no staging Meta credentials, and no operator. The branch is on `origin` at `55fa4eb` and is not merged. Doc 67 is the blocker checklist. Doc 66 still does not start Meta Ads. The demonstration database is Alembic `046`. The sales engine is not finished.
+
+2026-11-07: Milestone 049 is partially complete and **BLOCKED BY CONFIGURATION**. No Meta account was verified, no post was published, and no live attribution was recorded. Doc 65 states the blockers and the exact HTTPS setup that was not performed. Isolated staging remains the only place those checks may run.
 
 2026-11-06: Milestone 048 is on branch `social-growth-047-hardening`. Isolated staging is running Alembic `048`. The demonstration is still Alembic `046` and was not migrated or restarted. Live publishing, insights, and GA4 stay off. `/growth/acceptance` is the authorization workflow. Doc 64 is the release report. A public HTTPS host, Meta app credentials, and a Page token are still required before any live check.
 
@@ -36,17 +40,17 @@ Phases 0–22 plus Autopilot batches 1–8 and the full-funnel completion slice 
 
 ## IN PROGRESS
 
-- Social Growth live verification (milestone 049), partially complete. Staging preflight, secret redaction, and scripted one-post cases are in the working tree. Live provider steps have not started.
+- Social Growth live verification (milestone 049C). Temporary Quick Tunnel hosting is running on this computer. Live provider steps have not started.
 
 ## BLOCKED
 
-- Social Growth live verification: BLOCKED BY CONFIGURATION. Needs a public HTTPS origin, `META_APP_ID` and `META_APP_SECRET`, a Page token, `TOKEN_ENCRYPTION_KEY`, and a separate yes for each external request. See `docs/65-social-growth-live-acceptance-049.md`.
+- Social Growth live verification still needs `TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, a Page id, an Instagram professional account id, and an operator who can sign in on staging. The local `.env` is not loaded by the staging Compose project. See `docs/68-social-growth-049c-quick-tunnel.md`.
 
 ## NEXT
 
-Follow `docs/63-social-growth-live-acceptance.md` and `docs/65-social-growth-live-acceptance-049.md` on the isolated staging stack. Do not run those external steps without a separate approval for each one. Meta Ads stays a plan in `docs/66-meta-ads-autopilot-050.md`.
+Follow `docs/68-social-growth-049c-quick-tunnel.md`. Keep the quick tunnels only while this computer is on. Do not run a Meta or Google call without a separate approval. Meta Ads stays a plan in `docs/66-meta-ads-autopilot-050.md`.
 
-After one verified token and one approved post, the next build is a Meta Ads Autopilot with closed-loop organic optimization: paused campaign assembly is already fixture-tested; a later loop may change pillar weights only from stored live readings, still behind the same grant and scope gates. Live WhatsApp when credentials exist, Gmail Pub/Sub after measured ingest lag, live Zendesk/Stripe HTTP, HNSW after measured chunk latency, and trained ML only after a task is READY_FOR_EXPERIMENT remain on the roadmap. A public HTTPS host is required before provider callbacks can reach a non-local API.
+After one verified token and one approved post, the next build is a Meta Ads Autopilot with closed-loop organic optimization: paused campaign assembly is already fixture-tested; a later loop may change pillar weights only from stored live readings, still behind the same grant and scope gates. Live WhatsApp when credentials exist, Gmail Pub/Sub after measured ingest lag, live Zendesk/Stripe HTTP, HNSW after measured chunk latency, and trained ML only after a task is READY_FOR_EXPERIMENT remain on the roadmap. A stable public HTTPS host is still required before provider callbacks can outlive this computer. The current quick tunnel is only that host while the tunnels are running.
 
 ## TECHNICAL DEBT
 

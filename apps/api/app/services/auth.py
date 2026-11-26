@@ -27,9 +27,11 @@ from app.services.rbac import user_permissions, user_role_names
 
 
 def _to_user(db: Session, user: User) -> TokenUser:
+    tenant = db.get(Tenant, user.tenant_id)
     return TokenUser(
         id=user.id,
         tenant_id=user.tenant_id,
+        tenant_name=tenant.name if tenant else "",
         email=user.email,
         name=user.name,
         roles=user_role_names(db, user.id),

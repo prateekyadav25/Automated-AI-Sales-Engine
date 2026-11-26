@@ -33,6 +33,15 @@ export type GrowthAccount = {
   posting_limit: string;
 };
 
+export type PreflightCheckStatus = "ready" | "missing" | "held";
+
+export type PreflightCheck = {
+  key: string;
+  label: string;
+  status: PreflightCheckStatus;
+  detail: string;
+};
+
 export type DeploymentPreflight = {
   status: "blocked" | "awaiting_authorization";
   publish_mode: string;
@@ -43,6 +52,10 @@ export type DeploymentPreflight = {
   https_media: boolean;
   meta_app_configured: boolean;
   dedicated_token_key: boolean;
+  facebook_page_configured: boolean;
+  instagram_account_configured: boolean;
+  enquiry_origin_public: boolean;
+  checks: PreflightCheck[];
   blockers: string[];
 };
 

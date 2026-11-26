@@ -79,6 +79,7 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
   const current = activeWorkspace(pathname);
   const trail = breadcrumbs(pathname);
   const mark = initials(user.name) || "SE";
+  const workspaceName = user.tenant_name || "AGRAYIAN AI LABS";
 
   return (
     <div className="app-shell">
@@ -93,9 +94,9 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
           Sales Engine
         </Link>
         <div className="tenant">
-          <span className="avatar">AA</span>
+          <span className="avatar">{initials(workspaceName)}</span>
           <div>
-            <strong>AGRAYIAN AI LABS</strong>
+            <strong>{workspaceName.toUpperCase()}</strong>
             <div className="small muted">Revenue workspace</div>
           </div>
         </div>

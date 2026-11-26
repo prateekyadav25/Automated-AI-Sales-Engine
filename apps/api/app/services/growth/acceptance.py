@@ -8,6 +8,7 @@ Authorizing a step writes the decision and does not call Meta or Google.
 
 from __future__ import annotations
 
+import re
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -24,6 +25,7 @@ from app.models.growth import (
     GrowthPublication,
     GrowthTrafficObservation,
 )
+from app.providers.social import provider_can_fetch
 from app.services.audit import write_audit
 from app.services.growth.common import iso, loads, now
 from app.services.growth.video import VideoUnavailable, tools
@@ -89,6 +91,18 @@ def authorize(db: Session, *, tenant_id: UUID, actor_id: UUID, step_key: str, no
     return _view(db, tenant_id, step_key, _title(step_key), row)
 
 
+_NUMERIC_ID = re.compile(r"[0-9]{3,40}")
+
+
+def _public_https(value: str) -> bool:
+    text = (value or "").strip()
+    return text.lower().startswith("https://") and provider_can_fetch(f"{text.rstrip('/')}/api/v1/public/media/example")
+
+
+def _check(key: str, label: str, status: str, detail: str) -> dict:
+    return {"key": key, "label": label, "status": status, "detail": detail}
+
+
 def deployment_preflight() -> dict:
     """Report deployment blockers. This reads settings only and does not call a provider."""
     settings = get_settings()
@@ -97,24 +111,78 @@ def deployment_preflight() -> dict:
     ga4_mode = (settings.ga4_mode or "disabled").strip().lower()
     ads_mode = (settings.meta_ads_mode or "disabled").strip().lower()
     base = (settings.public_api_base_url or "").strip()
-    https_media = base.lower().startswith("https://")
+    origin = (settings.web_app_origin or "").strip()
+    https_media = _public_https(base)
+    enquiry_public = origin.lower().startswith("https://") and provider_can_fetch(f"{origin.rstrip('/')}/capture/example")
     meta_app_configured = bool((settings.meta_app_id or "").strip() and (settings.meta_app_secret or "").strip())
     dedicated_token_key = bool((settings.token_encryption_key or "").strip())
-    blockers: list[str] = []
-    if not https_media:
-        blockers.append("PUBLIC_API_BASE_URL is not an https address. Instagram cannot fetch media. BLOCKED BY CONFIGURATION.")
-    if not meta_app_configured:
-        blockers.append("META_APP_ID and META_APP_SECRET are not set. BLOCKED BY CONFIGURATION.")
-    if not dedicated_token_key:
-        blockers.append("TOKEN_ENCRYPTION_KEY is not set. A stored Page token would be encrypted with the application secret.")
-    if publish_mode != "live":
-        blockers.append("SOCIAL_GROWTH_PUBLISH_MODE is disabled. No post will be sent.")
-    if insights_mode != "live":
-        blockers.append("SOCIAL_GROWTH_INSIGHTS_MODE is disabled. No Meta read will run.")
-    if ga4_mode != "live":
-        blockers.append("GA4_MODE is disabled. No Google Analytics read will run.")
-    if ads_mode not in {"disabled", "mock"}:
-        blockers.append("META_ADS_MODE is not held off. Advertising must stay disabled for this milestone.")
+    page_id = (settings.meta_page_id or "").strip()
+    instagram_id = (settings.instagram_business_account_id or "").strip()
+    page_ready = bool(_NUMERIC_ID.fullmatch(page_id))
+    instagram_ready = bool(_NUMERIC_ID.fullmatch(instagram_id))
+    checks = [
+        _check(
+            "public_api_base_url",
+            "Public media origin",
+            "ready" if https_media else "missing",
+            "HTTPS and reachable by Meta." if https_media else "PUBLIC_API_BASE_URL must be a public https origin. localhost is not reachable by Instagram. BLOCKED BY CONFIGURATION.",
+        ),
+        _check(
+            "token_encryption_key",
+            "Token encryption key",
+            "ready" if dedicated_token_key else "missing",
+            "TOKEN_ENCRYPTION_KEY is set." if dedicated_token_key else "TOKEN_ENCRYPTION_KEY is not set. BLOCKED BY CONFIGURATION.",
+        ),
+        _check(
+            "meta_app",
+            "Meta app",
+            "ready" if meta_app_configured else "missing",
+            "App id and app secret are set." if meta_app_configured else "META_APP_ID and META_APP_SECRET are not set. BLOCKED BY CONFIGURATION.",
+        ),
+        _check(
+            "facebook_page",
+            "Facebook Page id",
+            "ready" if page_ready else "missing",
+            "Numeric Page id is set." if page_ready else "META_PAGE_ID is missing or not the numeric Page id. BLOCKED BY CONFIGURATION.",
+        ),
+        _check(
+            "instagram_account",
+            "Instagram professional account id",
+            "ready" if instagram_ready else "missing",
+            "Numeric Instagram account id is set." if instagram_ready else "INSTAGRAM_BUSINESS_ACCOUNT_ID is missing or not numeric. BLOCKED BY CONFIGURATION.",
+        ),
+        _check(
+            "enquiry_origin",
+            "Enquiry form origin",
+            "ready" if enquiry_public else "missing",
+            "WEB_APP_ORIGIN is a public https address." if enquiry_public else "WEB_APP_ORIGIN is local. An external visitor cannot open the enquiry form. BLOCKED BY CONFIGURATION.",
+        ),
+        _check(
+            "publish_mode",
+            "Publishing",
+            "held" if publish_mode != "live" else "ready",
+            "SOCIAL_GROWTH_PUBLISH_MODE is disabled. No post will be sent." if publish_mode != "live" else "Publishing mode is live.",
+        ),
+        _check(
+            "insights_mode",
+            "Insights",
+            "held" if insights_mode != "live" else "ready",
+            "SOCIAL_GROWTH_INSIGHTS_MODE is disabled. No Meta read will run." if insights_mode != "live" else "Insights mode is live.",
+        ),
+        _check(
+            "ga4_mode",
+            "GA4",
+            "held" if ga4_mode != "live" else "ready",
+            "GA4_MODE is disabled. No Google Analytics read will run." if ga4_mode != "live" else "GA4 mode is live.",
+        ),
+        _check(
+            "ads_mode",
+            "Ads",
+            "ready" if ads_mode in {"disabled", "mock"} else "missing",
+            "META_ADS_MODE is held off." if ads_mode in {"disabled", "mock"} else "META_ADS_MODE is not held off. Advertising must stay disabled.",
+        ),
+    ]
+    blockers = [item["detail"] for item in checks if item["status"] != "ready"]
     return {
         "status": "blocked" if blockers else "awaiting_authorization",
         "publish_mode": publish_mode,
@@ -125,6 +193,10 @@ def deployment_preflight() -> dict:
         "https_media": https_media,
         "meta_app_configured": meta_app_configured,
         "dedicated_token_key": dedicated_token_key,
+        "facebook_page_configured": page_ready,
+        "instagram_account_configured": instagram_ready,
+        "enquiry_origin_public": enquiry_public,
+        "checks": checks,
         "blockers": blockers,
     }
 

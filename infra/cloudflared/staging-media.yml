@@ -1,0 +1,23 @@
+# Named staging media tunnel. Do not start this until a dedicated hostname is approved.
+# Quick Tunnels do not use this file. They have no hostname and cannot attach
+# Cloudflare Access. Start-StagingQuickHost.ps1 publishes the same media paths
+# through staging_gateway.py on a temporary trycloudflare.com address.
+# It publishes only the media and tracking routes. Everything else, including
+# /health, /docs, admin APIs, Postgres, Redis, and the object-storage console,
+# is refused.
+#
+# Replace STAGING_MEDIA_HOSTNAME, then:
+#   cloudflared tunnel --config infra/cloudflared/staging-media.yml run
+#
+# Point the hostname at this laptop. Do not point it at port 8002 or database agrayian.
+# After it answers, set PUBLIC_API_BASE_URL and WEB_APP_ORIGIN on the staging
+# API and worker only. Leave SOCIAL_GROWTH_PUBLISH_MODE=disabled.
+
+ingress:
+  - hostname: STAGING_MEDIA_HOSTNAME
+    path: ^/api/v1/public/media/
+    service: http://127.0.0.1:8012
+  - hostname: STAGING_MEDIA_HOSTNAME
+    path: ^/api/v1/public/r/
+    service: http://127.0.0.1:8012
+  - service: http_status:404

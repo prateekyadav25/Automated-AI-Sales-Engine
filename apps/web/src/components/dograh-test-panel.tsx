@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 type TestMode = "chat" | "voice";
+export type DograhScriptState = "idle" | "loading" | "ready" | "error";
 type Line = { role: "you" | "agent"; text: string };
 type DograhTest = {
   ready: boolean;
@@ -34,14 +35,14 @@ function turnsToLines(turns: DograhChatTurn[]): Line[] {
   return lines;
 }
 
-export function DograhTestPanel() {
+export function DograhTestPanel({ onScriptState }: { onScriptState?: (state: DograhScriptState) => void } = {}) {
   const query = useQuery({
     queryKey: ["dograh-browser-test"],
     queryFn: async () => (await api<DograhTest>("/api/v1/lifecycle/dograh/browser-test")).data,
   });
   const config = query.data;
   const [modeOverride, setModeOverride] = useState<TestMode | null>(null);
-  const [scriptState, setScriptState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [scriptState, setScriptState] = useState<DograhScriptState>("idle");
   const [voiceStatus, setVoiceStatus] = useState("idle");
   const [chatState, setChatState] = useState("idle");
   const [statusText, setStatusText] = useState("");
@@ -52,6 +53,10 @@ export function DograhTestPanel() {
   const mode: TestMode = modeOverride ?? (config?.voice_widget_src ? "voice" : "chat");
 
   const activeSrc = config?.ready ? widgetSrc(config, mode) : "";
+
+  useEffect(() => {
+    onScriptState?.(scriptState);
+  }, [scriptState, onScriptState]);
 
   useEffect(() => {
     if (!activeSrc) {

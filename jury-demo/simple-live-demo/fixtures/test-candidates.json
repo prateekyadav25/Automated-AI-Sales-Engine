@@ -1,0 +1,72 @@
+{
+  "label": "Labeled test candidates for the guided live page. Every person and company here is fictional. The .example domains cannot receive email.",
+  "written_for": "Northstar ICP: mid-market logistics and manufacturing in India, Head of IT, CIO and Operations Director.",
+  "candidates": [
+    {
+      "first_name": "Aarav",
+      "last_name": "Testcase",
+      "email": "aarav.testcase@harbourline-logistics.example",
+      "title": "Head of IT",
+      "company_name": "Harbourline Logistics (test)",
+      "company_website": "https://harbourline-logistics.example",
+      "linkedin_url": "",
+      "provider_ref": "fixture:live-demo:001",
+      "confidence": 70
+    },
+    {
+      "first_name": "Ishita",
+      "last_name": "Testcase",
+      "email": "ishita.testcase@tejas-forgings.example",
+      "title": "CIO",
+      "company_name": "Tejas Forgings (test)",
+      "company_website": "https://tejas-forgings.example",
+      "linkedin_url": "",
+      "provider_ref": "fixture:live-demo:002",
+      "confidence": 70
+    },
+    {
+      "first_name": "Rohan",
+      "last_name": "Testcase",
+      "email": "rohan.testcase@deccan-coldchain.example",
+      "title": "Operations Director",
+      "company_name": "Deccan Coldchain (test)",
+      "company_website": "https://deccan-coldchain.example",
+      "linkedin_url": "",
+      "provider_ref": "fixture:live-demo:003",
+      "confidence": 65
+    },
+    {
+      "first_name": "Meghna",
+      "last_name": "Testcase",
+      "email": "meghna.testcase@sahyadri-packaging.example",
+      "title": "VP Technology",
+      "company_name": "Sahyadri Packaging (test)",
+      "company_website": "https://sahyadri-packaging.example",
+      "linkedin_url": "",
+      "provider_ref": "fixture:live-demo:004",
+      "confidence": 60
+    },
+    {
+      "first_name": "Kabir",
+      "last_name": "Testcase",
+      "email": "kabir.testcase@konkan-freight.example",
+      "title": "IT Manager",
+      "company_name": "Konkan Freight (test)",
+      "company_website": "https://konkan-freight.example",
+      "linkedin_url": "",
+      "provider_ref": "fixture:live-demo:005",
+      "confidence": 55
+    },
+    {
+      "first_name": "Nandini",
+      "last_name": "Testcase",
+      "email": "nandini.testcase@vindhya-auto-parts.example",
+      "title": "Plant Systems Analyst",
+      "company_name": "Vindhya Auto Parts (test)",
+      "company_website": "https://vindhya-auto-parts.example",
+      "linkedin_url": "",
+      "provider_ref": "fixture:live-demo:006",
+      "confidence": 50
+    }
+  ]
+}

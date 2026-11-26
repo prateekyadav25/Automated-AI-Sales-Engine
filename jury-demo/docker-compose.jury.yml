@@ -1,0 +1,161 @@
+# Disposable jury demonstration stack. Separate project, volumes, and ports.
+# It never touches the running demo (salesengine, ports 3000/8002, Alembic 046)
+# or isolated staging (agrayian-staging, ports 3010/8012, Alembic 048).
+#
+#   powershell -ExecutionPolicy Bypass -File jury-demo/start-jury-demo.ps1
+#   docker compose -p agrayian-jury -f jury-demo/docker-compose.jury.yml up -d --build   (rebuild after code changes)
+#
+# No .env file is loaded. Every provider is mock or disabled. All ports bind to
+# 127.0.0.1. Publishing, insights, GA4, website reading, and ads stay off.
+
+name: agrayian-jury
+
+x-api-env: &api-env
+  ENVIRONMENT: development
+  SECRET_KEY: jury-local-demo-not-for-a-public-host
+  SEED_DEMO: "true"
+  DATABASE_URL: postgresql+psycopg://agrayian_app:agrayian@postgres:5432/agrayian
+  DATABASE_ADMIN_URL: postgresql+psycopg://agrayian:jury-local-demo@postgres:5432/agrayian
+  APP_DB_PASSWORD: agrayian
+  REDIS_URL: redis://redis:6379/0
+  S3_ENDPOINT: http://minio:9000
+  OBJECT_STORAGE_PROVIDER: minio
+  S3_ACCESS_KEY: juryminio
+  S3_SECRET_KEY: juryminiosecret
+  S3_BUCKET: agrayian-jury
+  LLM_PROVIDER: mock
+  EMAIL_PROVIDER: mock
+  CALENDAR_PROVIDER: mock
+  DISCOVERY_PROVIDER: mock
+  ENRICHMENT_PROVIDER: mock
+  VOICE_PROVIDER: mock
+  VOICE_CONVERSATION_PROVIDER: mock
+  MEETING_CAPTURE_PROVIDER: mock
+  CHANNEL_SEARCH_PROVIDER: none
+  CHANNEL_SEARCH_BACKGROUND: "false"
+  META_ADS_MODE: mock
+  LINKEDIN_ADS_MODE: mock
+  META_POSTING_MODE: mock
+  LINKEDIN_POSTING_MODE: mock
+  META_GRAPH_API_VERSION: v26.0
+  SOCIAL_GROWTH_PUBLISH_MODE: disabled
+  SOCIAL_GROWTH_INSIGHTS_MODE: disabled
+  SOCIAL_GROWTH_BRAND_FETCH_MODE: disabled
+  GA4_MODE: disabled
+  PUBLIC_API_BASE_URL: http://localhost:8022
+  CORS_ORIGINS: http://localhost:3020,http://127.0.0.1:3020
+  WEB_APP_ORIGIN: http://localhost:3020
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agrayian
+      POSTGRES_PASSWORD: jury-local-demo
+      POSTGRES_DB: agrayian
+    ports:
+      - "127.0.0.1:5446:5432"
+    volumes:
+      - jury_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrayian -d agrayian"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6391:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: juryminio
+      MINIO_ROOT_PASSWORD: juryminiosecret
+    ports:
+      - "127.0.0.1:9020:9000"
+    volumes:
+      - jury_minio:/data
+
+  api:
+    image: agrayian-jury-api:local
+    pull_policy: missing
+    build:
+      context: ../apps/api
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+    ports:
+      - "127.0.0.1:8022:8000"
+    volumes:
+      - ./fixtures:/jury:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.seed &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  worker:
+    image: agrayian-jury-api:local
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      SERVICE_ROLE: worker
+    depends_on:
+      api:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2 -Q celery,automation,providers,ai,maintenance
+
+  beat:
+    image: agrayian-jury-api:local
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      SERVICE_ROLE: beat
+    depends_on:
+      api:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app beat --loglevel=info
+
+  web:
+    image: agrayian-jury-web:local
+    pull_policy: missing
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8022
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8022
+    ports:
+      - "127.0.0.1:3020:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  jury_postgres:
+  jury_minio:

@@ -1,5 +1,7 @@
+import json
 import unicodedata
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import urlparse
 from uuid import UUID
@@ -192,6 +194,72 @@ class NotConfiguredDiscoveryProvider:
             connected=False,
             reason="Apify is not configured. No invented people.",
             failure_class="CONFIGURATION",
+        )
+
+
+FIXTURE_DISCOVERY_PROVIDER = "fixture-test-candidates"
+
+
+class FixtureLeadDiscoveryProvider:
+    """Labeled test candidates read from a file of fictional people. No vendor is called."""
+
+    def __init__(self, path: str) -> None:
+        self.path = Path(path)
+
+    def health(self) -> dict[str, Any]:
+        ready = self.path.is_file()
+        return {
+            "provider": FIXTURE_DISCOVERY_PROVIDER,
+            "is_mock": True,
+            "connected": False,
+            "reason": (
+                f"Labeled test candidates from {self.path.name}. Fictional people. No vendor is called."
+                if ready
+                else "The test candidate file is not configured."
+            ),
+        }
+
+    def _rows(self) -> list[dict[str, Any]] | None:
+        try:
+            loaded = json.loads(self.path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        rows = loaded.get("candidates") if isinstance(loaded, dict) else loaded
+        if not isinstance(rows, list):
+            return None
+        return [row for row in rows if isinstance(row, dict)]
+
+    def discover(self, query: DiscoveryQuery) -> DiscoveryResult:
+        rows = self._rows()
+        if rows is None:
+            return DiscoveryResult(
+                candidates=[],
+                provider=FIXTURE_DISCOVERY_PROVIDER,
+                is_mock=True,
+                connected=False,
+                reason="The test candidate file could not be read. No people were created.",
+                failure_class="CONFIGURATION",
+            )
+        candidates = [
+            DiscoveredLead(
+                first_name=_text(row, "first_name"),
+                last_name=_text(row, "last_name"),
+                email=_text(row, "email"),
+                title=_text(row, "title"),
+                company_name=_text(row, "company_name"),
+                linkedin_url=_text(row, "linkedin_url"),
+                provider_ref=_text(row, "provider_ref"),
+                confidence=int(row.get("confidence") or 0),
+                company_website=_text(row, "company_website"),
+            )
+            for row in rows
+        ][: max(query.max_items, 0)]
+        return DiscoveryResult(
+            candidates=candidates,
+            provider=FIXTURE_DISCOVERY_PROVIDER,
+            is_mock=True,
+            connected=False,
+            reason=f"{len(candidates)} labeled test candidates from {self.path.name}. Fictional people, not a vendor search.",
         )
 
 

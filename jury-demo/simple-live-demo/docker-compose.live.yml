@@ -1,0 +1,158 @@
+# Isolated showcase copy for the guided live page (/jury-live).
+# Restored from a backup of agrayian-social. It never touches salesengine (3000/8002),
+# agrayian-staging (3010/8012), agrayian-jury (3020/8022) or agrayian-social (3030/8032).
+#
+#   powershell -ExecutionPolicy Bypass -File jury-demo\simple-live-demo\setup-live-copy.ps1   (once)
+#   powershell -ExecutionPolicy Bypass -File jury-demo\simple-live-demo\start-live-demo.ps1
+#
+# Secrets come from .live.env, which setup generates and git ignores. Gmail is the only
+# provider that can reach the outside, and every email waits for a person to approve it.
+# Publishing, Meta ads, website reading, insights, GA4 and phone calls stay off.
+# Beat is not started, so the inbox is read only when someone presses Sync on the page.
+
+name: agrayian-live
+
+x-api-env: &api-env
+  ENVIRONMENT: development
+  SEED_DEMO: "true"
+  LIVE_DEMO_ENABLED: "true"
+  LIVE_DEMO_CANDIDATES_PATH: /live/test-candidates.json
+  DATABASE_URL: postgresql+psycopg://agrayian_app:agrayian@postgres:5432/agrayian
+  DATABASE_ADMIN_URL: postgresql+psycopg://agrayian:jury-local-demo@postgres:5432/agrayian
+  APP_DB_PASSWORD: agrayian
+  REDIS_URL: redis://redis:6379/0
+  S3_ENDPOINT: http://minio:9000
+  OBJECT_STORAGE_PROVIDER: minio
+  S3_ACCESS_KEY: juryminio
+  S3_SECRET_KEY: juryminiosecret
+  S3_BUCKET: agrayian-jury
+  LLM_PROVIDER: mock
+  EMAIL_PROVIDER: gmail
+  CALENDAR_PROVIDER: google
+  GOOGLE_REDIRECT_URI: http://localhost:8042/api/v1/integrations/google/callback
+  DISCOVERY_PROVIDER: mock
+  ENRICHMENT_PROVIDER: mock
+  VOICE_PROVIDER: mock
+  VOICE_CONVERSATION_PROVIDER: mock
+  MEETING_CAPTURE_PROVIDER: mock
+  CHANNEL_SEARCH_PROVIDER: none
+  CHANNEL_SEARCH_BACKGROUND: "false"
+  META_ADS_MODE: disabled
+  LINKEDIN_ADS_MODE: mock
+  META_POSTING_MODE: mock
+  LINKEDIN_POSTING_MODE: mock
+  META_GRAPH_API_VERSION: v26.0
+  SOCIAL_GROWTH_PUBLISH_MODE: disabled
+  SOCIAL_GROWTH_INSIGHTS_MODE: disabled
+  SOCIAL_GROWTH_BRAND_FETCH_MODE: disabled
+  GA4_MODE: disabled
+  PUBLIC_API_BASE_URL: http://localhost:8042
+  CORS_ORIGINS: http://localhost:3040,http://127.0.0.1:3040
+  WEB_APP_ORIGIN: http://localhost:3040
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agrayian
+      POSTGRES_PASSWORD: jury-local-demo
+      POSTGRES_DB: agrayian
+    ports:
+      - "127.0.0.1:5466:5432"
+    volumes:
+      - live_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrayian -d agrayian"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6411:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: juryminio
+      MINIO_ROOT_PASSWORD: juryminiosecret
+    ports:
+      - "127.0.0.1:9040:9000"
+    volumes:
+      - live_minio:/data
+
+  api:
+    image: agrayian-live-api:local
+    pull_policy: never
+    build:
+      context: ../../apps/api
+    restart: unless-stopped
+    env_file: .live.env
+    environment:
+      <<: *api-env
+    ports:
+      - "127.0.0.1:8042:8000"
+    volumes:
+      - ../fixtures:/jury:ro
+      - ./fixtures:/live:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.seed &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  worker:
+    image: agrayian-live-api:local
+    pull_policy: never
+    restart: unless-stopped
+    env_file: .live.env
+    environment:
+      <<: *api-env
+      SERVICE_ROLE: worker
+    volumes:
+      - ./fixtures:/live:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2 -Q celery,automation,providers,ai,maintenance
+
+  web:
+    image: agrayian-live-web:local
+    pull_policy: never
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8042
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8042
+    ports:
+      - "127.0.0.1:3040:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  live_postgres:
+  live_minio:

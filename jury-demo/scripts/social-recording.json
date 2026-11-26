@@ -1,0 +1,20 @@
+{
+  "produce_item": "ba121365-ff2f-47e2-a7ef-f13e13c0b57a",
+  "brief_item": "5b76d3fd-e65b-43db-9cbc-95daeb9bf557",
+  "reel_creative": "3f24c3d7-304c-49fd-b746-9e186eb88810",
+  "reel_item": "5b3c1c84-2239-4983-86c7-04c4d0e691b0",
+  "reel_request": "Publish reel to Instagram Northstar Digital Services",
+  "facebook_request": "Publish image to Facebook Northstar Digital Services",
+  "campaign_id": "73f3ed4d-8642-4543-8b7b-7ce0cd93ab81",
+  "lead_id": "96304852-81a7-4c9e-98fe-eea1a9f699d9",
+  "landing_url": "http://localhost:3030/capture/9mg0dMtW-JU9Oz1CS9qQK1_zV62EUHq40VcaFsxQMgo?source=social_post&channel=facebook&utm_source=facebook&utm_medium=social_organic&utm_campaign=social-growth-v2&utm_content=2026-12-14-0&growth=JYt1Go39ngO8wwsV",
+  "facebook_image": "http://localhost:8032/api/v1/public/media/pO9cAeAJAzG8MpM9TsgNgLRjcAUdKfeEQZCq5egXucY",
+  "instagram_image": "http://localhost:8032/api/v1/public/media/ZCp8vko9IYShkI9dkDsWke-3rLfW5OGiV946JOEuKcg",
+  "carousel": [
+    "http://localhost:8032/api/v1/public/media/BfNrV1HWyhKxRmbnefzBB52BNXVjh50K1ECAncov8u0",
+    "http://localhost:8032/api/v1/public/media/z9ITfdyYw531QO3OFA-iLtwJ185xAO9AtyTtb78Lh5k",
+    "http://localhost:8032/api/v1/public/media/HZfYQ-K-J3hgSlv-fZAwOdTvWE5x3QNzWWJ920xYiiU",
+    "http://localhost:8032/api/v1/public/media/hn6EirejgcYYFuoYU0yf8lQL7ED75vTWD_qTIxbrlpg",
+    "http://localhost:8032/api/v1/public/media/0Gmd-i4Zou1taHTdgPqkGjNIk7cUYo3RTE4muuURDPM"
+  ]
+}

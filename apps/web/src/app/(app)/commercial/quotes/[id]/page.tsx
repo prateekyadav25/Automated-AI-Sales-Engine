@@ -20,7 +20,7 @@ function tone(status: string): "success" | "review" | "info" | "neutral" {
 
 export default function QuotePage() {
   const params = useParams<{ id: string }>();
-  const { can } = useAuth();
+  const { can, user } = useAuth();
   const client = useQueryClient();
   const query = useQuery({
     queryKey: ["quote", params.id],
@@ -70,7 +70,7 @@ export default function QuotePage() {
           <div className="panel-body">
             <div className="quote-paper">
               <div className="between">
-                <strong>AGRAYIAN AI LABS</strong>
+                <strong>{(user?.tenant_name || "AGRAYIAN AI LABS").toUpperCase()}</strong>
                 <span>{quote.id.slice(0, 8)}</span>
               </div>
               <hr className="rule" />

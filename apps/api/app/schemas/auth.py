@@ -15,6 +15,7 @@ class LoginRequest(APIModel):
 class TokenUser(APIModel):
     id: UUID
     tenant_id: UUID
+    tenant_name: str = ""
     email: str
     name: str
     roles: list[str]

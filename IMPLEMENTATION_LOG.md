@@ -1,8 +1,24 @@
 # Implementation Log
 
+## 2026-11-18 (Milestone 049C, local Cloudflare Quick Tunnels)
+
+- Continued on `social-growth-047-hardening`. Nothing was committed, pushed, or merged. The demonstration containers were not restarted and database `agrayian` stayed at Alembic `046`. Staging stayed at Alembic `048`. Hostinger DNS was not changed.
+- `infra/cloudflared/staging_gateway.py` is two localhost gateways. Media allows only `GET` and `HEAD` of `/api/v1/public/media/{token}` and `/api/v1/public/r/{token}`. The website allows the capture page, `/_next/static`, the public icon, and the public form read and capture post. Login, the dashboard, auth, admin, health, and docs are 404. Cookies and authorization headers are not forwarded.
+- `Start-StagingQuickHost.ps1` starts those gateways and two `cloudflared tunnel --url` processes. It reads the generated `trycloudflare.com` addresses from the process logs, writes a gitignored Compose override, and recreates only the staging API and worker. Stop restores the localhost origins and does not kill the demonstration tunnel on port 8002. Named `staging-media.yml` was not started. Quick Tunnels cannot attach Cloudflare Access, so the dashboard was not published.
+- A staging workspace `staging-quick-049c` holds the tunnel check. Its actor has no role and the password was not kept. Autopilot is off. One synthetic enquiry at `synthetic-enquiry@staging.invalid` landed in that workspace and not in the demonstration. A JPEG and an ffmpeg MP4 were fetched through the public media origin with `image/jpeg` and `video/mp4`. Unknown media and tracking tokens returned 404. No Meta, Google, email, or ads call was made.
+- Preflight reports the public media origin and the enquiry origin ready, and the token key, Meta app, Page id, and Instagram id missing. Publishing, insights, and GA4 stay held. Ads stay disabled. Email stays mock. Aikido still needs a sign-in.
+
+## 2026-11-17 (Milestone 049B, configuration readiness, blocked)
+
+- `origin/social-growth-047-hardening` is `55fa4eb`. It is not merged. Docs that said the branch was unpushed now record the push.
+- Staging's seven containers were healthy. Alembic is `048`. Publications are 0. Users are 0. Publishing, insights, GA4, and ads are disabled. The demonstration database stayed at `046` and was not migrated.
+- `infra/cloudflared/staging-media.yml` allows only `/api/v1/public/media/` and `/api/v1/public/r/` to `127.0.0.1:8012` and refuses every other path. It was not started. There is no approved dedicated hostname, so public JPEG/MP4 delivery and an external enquiry redirect are BLOCKED BY CONFIGURATION. Staging `WEB_APP_ORIGIN` and CORS are localhost only.
+- Preflight now reports each of public URL, token key, Meta app, Page id, Instagram id, enquiry origin, and the mode holds, without returning secret values. An exact inbox approval still publishes only that item when the scheduler runs; a second due item without its own approval stays scheduled.
+- No Meta or Google call was made. No operator was invented.
+
 ## 2026-11-07 (Real Meta integration, milestone 049, partially complete)
 
-- Continued on `social-growth-047-hardening` from `519aff4`. The demonstration containers were not restarted. Database `agrayian` was not migrated. No Meta, GA4, email, message, or ads call was made. The branch was not pushed.
+- Continued on `social-growth-047-hardening` from `519aff4`. The demonstration database was not migrated. No Meta, GA4, email, message, or ads call was made. The branch was later pushed to `origin` and was not merged.
 - `GET /api/v1/social-growth/acceptance/preflight` reports HTTPS, Meta app, token-encryption key, and the four mode flags. It returns no secrets and does not call a provider. `/growth/acceptance` shows that panel. The existing `GET /acceptance` list is unchanged.
 - Log redaction and Graph error text strip `access_token`, `input_token`, `appsecret_proof`, `client_secret`, `refresh_token`, and `app_secret` query values. Public media responses send `X-Content-Type-Options: nosniff` with the stored content type.
 - Staging published ports in `docker-compose.staging.yml` bind to `127.0.0.1` only. There is still no public hostname or certificate. Instagram media fetch stays BLOCKED BY CONFIGURATION. Doc 65 records the exact DNS, TLS, and reverse-proxy steps that were not performed.
