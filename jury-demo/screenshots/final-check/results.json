@@ -1,0 +1,537 @@
+{
+  "checked_at": "2026-11-22T05:16:14.220Z",
+  "pages": [
+    {
+      "app": "http://localhost:3020",
+      "path": "/",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/flow",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/strategy",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/icps",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/market",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/market/e5d7de96-6490-499a-8cc0-6d4e65d7a93c",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/growth",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/growth/brand",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/growth/accounts",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/growth/calendar",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/growth/studio",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 2,
+        "loaded": 2,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/growth/performance",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/acquisition",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/leads",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/leads/c60d3c2e-3c35-461f-9fcc-19eb5ed5f492",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/automation/approvals",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/automation/runs",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/policies",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/pipeline",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/opportunities/422283e5-b0ec-4e20-9756-a75b80cfadf2",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/deals",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/tasks",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/commercial",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/commercial/quotes/fb5b0b2a-18f3-4ca0-b026-071dd5f5773a",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/customers/dc5b0ae3-0bd1-4acb-888a-e54eae780e67",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/onboarding",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/intelligence",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/models",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/admin/integrations",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/admin/audit",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3020",
+      "path": "/admin/users",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/growth",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/growth/accounts",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/growth/brand",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/growth/calendar",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/growth/studio",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 3,
+        "loaded": 3,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/growth/performance",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/campaigns",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/campaigns/73f3ed4d-8642-4543-8b7b-7ce0cd93ab81",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    },
+    {
+      "app": "http://localhost:3030",
+      "path": "/leads/96304852-81a7-4c9e-98fe-eea1a9f699d9",
+      "status": "ok",
+      "missing": [],
+      "images": {
+        "total": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "apiErrors": 0
+    }
+  ],
+  "problems": [],
+  "media": {
+    "images": [
+      "1080x1350",
+      "1080x1350",
+      "1080x1350",
+      "1080x1350",
+      "1080x1350",
+      "1080x1350",
+      "1080x1350"
+    ],
+    "reel": {
+      "size": "1080x1920",
+      "currentTime": 3.4,
+      "duration": 15.5
+    }
+  },
+  "reelUrl": true,
+  "videos": [
+    {
+      "file": "recording/jury-walkthrough.mp4",
+      "size": "1600x900",
+      "duration": 611.24,
+      "start": 600,
+      "after": 602.52,
+      "plays": true
+    },
+    {
+      "file": "recording/social-media-and-ads-demo.mp4",
+      "size": "1600x900",
+      "duration": 361.92,
+      "start": 350,
+      "after": 352.51,
+      "plays": true
+    },
+    {
+      "file": "social-media-assets/instagram-reel.mp4",
+      "size": "1080x1920",
+      "duration": 15.5,
+      "start": 0,
+      "after": 2.46,
+      "plays": true
+    },
+    {
+      "file": "screenshots/creatives/instagram-reel-approved-1080x1920.mp4",
+      "size": "1080x1920",
+      "duration": 12.5,
+      "start": 0.01,
+      "after": 2.5,
+      "plays": true
+    }
+  ]
+}

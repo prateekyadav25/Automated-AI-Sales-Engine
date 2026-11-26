@@ -1,0 +1,861 @@
+{
+  "facebook-post": {
+    "creative_id": "c8d9da57-a732-4aff-8bda-4e914f33be61",
+    "platform": "facebook",
+    "account": "Northstar Digital Services — Facebook",
+    "account_provenance": "fixture",
+    "format": "image",
+    "version": 1,
+    "status": "approved",
+    "quality_state": "passed",
+    "generation": "deterministic",
+    "model_id": "",
+    "title": "Automate Repetitive Business Tasks",
+    "caption": "Automate Repetitive Business Tasks\n\nWorkflow Automation. Northstar automates approvals, data entry and routine reports so teams spend less time on manual work.\n\nRequest a Demo. http://localhost:8032/api/v1/public/r/JYt1Go39ngO8wwsV",
+    "hashtags": [
+      "DigitalTransformation",
+      "BusinessAutomation",
+      "DataDrivenDecisionMaking"
+    ],
+    "alt_text": "Graphic with the headline: Automate Repetitive Business Tasks.",
+    "call_to_action": "Request a Demo",
+    "link_url": "http://localhost:8032/api/v1/public/r/JYt1Go39ngO8wwsV",
+    "review_reasons": [],
+    "planned_for": "2026-12-14T08:30:00+00:00",
+    "caption_checks": {
+      "state": "passed",
+      "checks": [
+        {
+          "name": "caption_present",
+          "ok": true,
+          "detail": "231 characters"
+        },
+        {
+          "name": "caption_length",
+          "ok": true,
+          "detail": "300 of 63206"
+        },
+        {
+          "name": "hashtags",
+          "ok": true,
+          "detail": "3 hashtags"
+        },
+        {
+          "name": "no_placeholders",
+          "ok": true,
+          "detail": "none"
+        }
+      ]
+    },
+    "asset_checks": [
+      {
+        "role": "image",
+        "position": 0,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "87023 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 38.0, 1770 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 10.1 (WCAG AA 4.5)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "file": "facebook-post.jpg",
+        "role": "image",
+        "position": 0,
+        "bytes": 87023,
+        "sha256": "704f71c4581603ad5a15ce461e08cc9db0cf26aada5ae58f846598efafffec0c",
+        "asset_id": "a4b174f3-156d-420a-8bf6-0b3badf79a04",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      }
+    ]
+  },
+  "instagram-post": {
+    "creative_id": "6cbdf95f-04fb-46e7-a2d5-5727cad0856c",
+    "platform": "instagram",
+    "account": "Northstar Digital Services — Instagram Professional",
+    "account_provenance": "fixture",
+    "format": "image",
+    "version": 1,
+    "status": "approved",
+    "quality_state": "passed",
+    "generation": "deterministic",
+    "model_id": "",
+    "title": "Turn Business Data Into Decisions",
+    "caption": "Turn Business Data Into Decisions\n\nBusiness Analytics Dashboards. Northstar dashboards bring sales, operations and finance figures into one view that owners can check every morning.\n\nRequest a Demo. Link: http://localhost:8032/api/v1/public/r/c3U75x_vCOToLOE5",
+    "hashtags": [
+      "DigitalTransformation",
+      "BusinessAutomation",
+      "DataDrivenDecisionMaking",
+      "AIPoweredBusinessProcesses"
+    ],
+    "alt_text": "Graphic with the headline: Turn Business Data Into Decisions.",
+    "call_to_action": "Request a Demo",
+    "link_url": "http://localhost:8032/api/v1/public/r/c3U75x_vCOToLOE5",
+    "review_reasons": [],
+    "planned_for": "2026-12-12T10:00:00+00:00",
+    "caption_checks": {
+      "state": "passed",
+      "checks": [
+        {
+          "name": "caption_present",
+          "ok": true,
+          "detail": "259 characters"
+        },
+        {
+          "name": "caption_length",
+          "ok": true,
+          "detail": "356 of 2200"
+        },
+        {
+          "name": "hashtags",
+          "ok": true,
+          "detail": "4 hashtags"
+        },
+        {
+          "name": "no_placeholders",
+          "ok": true,
+          "detail": "none"
+        }
+      ]
+    },
+    "asset_checks": [
+      {
+        "role": "image",
+        "position": 0,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.800 (Instagram feed 0.8-1.91)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "78703 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 36.9, 1664 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 9.45 (WCAG AA 4.5)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "file": "instagram-post.jpg",
+        "role": "image",
+        "position": 0,
+        "bytes": 78703,
+        "sha256": "a62c1903bf6b8e23b26c3cb7bb594a6bb3d215d3eba615cbe157f0ab71d37c58",
+        "asset_id": "f95cc3dc-3950-486b-b4c2-ec0b72d45207",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      }
+    ]
+  },
+  "carousel": {
+    "creative_id": "608802fb-3460-4969-9aa6-b8e1a131cca9",
+    "platform": "instagram",
+    "account": "Northstar Digital Services — Instagram Professional",
+    "account_provenance": "fixture",
+    "format": "carousel",
+    "version": 1,
+    "status": "approved",
+    "quality_state": "passed",
+    "generation": "deterministic",
+    "model_id": "",
+    "title": "Works With the Tools You Already Use",
+    "caption": "Works With the Tools You Already Use. Northstar connects AI assistants to the email, spreadsheets and CRM a business already runs on.\n\nAI-Assisted Business Solutions. Northstar adds AI assistants to everyday work so teams can draft replies, summarise documents and sort incoming requests.\n\nRequest a Demo. Link: http://localhost:8032/api/v1/public/r/HPpP-GbOTovAcyjH",
+    "hashtags": [
+      "DigitalTransformation",
+      "BusinessAutomation",
+      "DataDrivenDecisionMaking",
+      "AIPoweredBusinessProcesses"
+    ],
+    "alt_text": "Graphic with the headline: Works With the Tools You Already Use.",
+    "call_to_action": "Request a Demo",
+    "link_url": "http://localhost:8032/api/v1/public/r/HPpP-GbOTovAcyjH",
+    "review_reasons": [],
+    "planned_for": "2026-12-01T10:00:00+00:00",
+    "caption_checks": {
+      "state": "passed",
+      "checks": [
+        {
+          "name": "caption_present",
+          "ok": true,
+          "detail": "366 characters"
+        },
+        {
+          "name": "caption_length",
+          "ok": true,
+          "detail": "463 of 2200"
+        },
+        {
+          "name": "hashtags",
+          "ok": true,
+          "detail": "4 hashtags"
+        },
+        {
+          "name": "no_placeholders",
+          "ok": true,
+          "detail": "none"
+        }
+      ]
+    },
+    "asset_checks": [
+      {
+        "role": "slide",
+        "position": 0,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.800 (Instagram feed 0.8-1.91)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "79575 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 34.4, 1632 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 9.77 (WCAG AA 4.5)"
+          }
+        ]
+      },
+      {
+        "role": "slide",
+        "position": 1,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.800 (Instagram feed 0.8-1.91)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "110849 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 34.8, 2164 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 7.39 (WCAG AA 4.5)"
+          }
+        ]
+      },
+      {
+        "role": "slide",
+        "position": 2,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.800 (Instagram feed 0.8-1.91)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "115464 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 32.9, 2142 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 8.97 (WCAG AA 4.5)"
+          }
+        ]
+      },
+      {
+        "role": "slide",
+        "position": 3,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.800 (Instagram feed 0.8-1.91)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "115755 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 35.1, 2221 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 7.67 (WCAG AA 4.5)"
+          }
+        ]
+      },
+      {
+        "role": "slide",
+        "position": 4,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1350 (expected 1080x1350)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.800 (Instagram feed 0.8-1.91)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "66086 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 32.2, 1369 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 6.57 (WCAG AA 4.5)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "file": "carousel-01.jpg",
+        "role": "slide",
+        "position": 0,
+        "bytes": 79575,
+        "sha256": "b577fe5b1e0a7407c1844fe7990b8a39d66b435f24f99a53a9a89132d865990e",
+        "asset_id": "3d7410ff-dd3c-4ec0-a329-a0e68ed94748",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      },
+      {
+        "file": "carousel-02.jpg",
+        "role": "slide",
+        "position": 1,
+        "bytes": 110849,
+        "sha256": "c84c22070dfaeabc1b0ca134cfc9bcafb6fbf883bca60e6257b376cd407b92f3",
+        "asset_id": "548477cf-a02f-4d6f-abaf-4b8b52d4a517",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      },
+      {
+        "file": "carousel-03.jpg",
+        "role": "slide",
+        "position": 2,
+        "bytes": 115464,
+        "sha256": "51ebf6b0635f70d7f003a3c47ede405e0bd51c65009242480e8fa294b0bdbf7e",
+        "asset_id": "665bb2f8-5ba1-4635-aab4-09f206f22575",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      },
+      {
+        "file": "carousel-04.jpg",
+        "role": "slide",
+        "position": 3,
+        "bytes": 115755,
+        "sha256": "a72d79d08bb1a91d8cce6ef9d36b4992ac6b19c11f5ae0bbd6c2c2124aa5d3ad",
+        "asset_id": "e656beaa-ff9d-415a-a9ae-434d296d2a9b",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      },
+      {
+        "file": "carousel-05.jpg",
+        "role": "slide",
+        "position": 4,
+        "bytes": 66086,
+        "sha256": "b65f2933f3e65f5c729561e28bf71e2fe47a053a578a3574b7e08d8440dce9e9",
+        "asset_id": "a2a88a17-5770-4977-9d6e-da1301b51b50",
+        "provenance": "rendered",
+        "template": "brand-card-portrait",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1350
+        ]
+      }
+    ]
+  },
+  "instagram-reel": {
+    "creative_id": "3f24c3d7-304c-49fd-b746-9e186eb88810",
+    "platform": "instagram",
+    "account": "Northstar Digital Services — Instagram Professional",
+    "account_provenance": "fixture",
+    "format": "reel",
+    "version": 1,
+    "status": "approved",
+    "quality_state": "passed",
+    "generation": "deterministic",
+    "model_id": "",
+    "title": "Website Development",
+    "caption": "Website Development. Northstar builds business websites that send every enquiry straight into a sales pipeline.\n\nFrom Paper Registers to Connected Systems. Northstar replaces scattered spreadsheets and paper records with one connected business system.\n\nRequest a Demo. Link: http://localhost:8032/api/v1/public/r/jIF3a691WSTQog-Y",
+    "hashtags": [
+      "DigitalTransformation",
+      "BusinessAutomation",
+      "DataDrivenDecisionMaking",
+      "AIPoweredBusinessProcesses"
+    ],
+    "alt_text": "Graphic with the headline: Website Development.",
+    "call_to_action": "Request a Demo",
+    "link_url": "http://localhost:8032/api/v1/public/r/jIF3a691WSTQog-Y",
+    "review_reasons": [],
+    "planned_for": "2026-11-26T10:00:00+00:00",
+    "caption_checks": {
+      "state": "passed",
+      "checks": [
+        {
+          "name": "caption_present",
+          "ok": true,
+          "detail": "329 characters"
+        },
+        {
+          "name": "caption_length",
+          "ok": true,
+          "detail": "426 of 2200"
+        },
+        {
+          "name": "hashtags",
+          "ok": true,
+          "detail": "4 hashtags"
+        },
+        {
+          "name": "no_placeholders",
+          "ok": true,
+          "detail": "none"
+        }
+      ]
+    },
+    "asset_checks": [
+      {
+        "role": "cover",
+        "position": 0,
+        "checks": [
+          {
+            "name": "format",
+            "ok": true,
+            "detail": "JPEG; Instagram accepts JPEG only through the API"
+          },
+          {
+            "name": "color_mode",
+            "ok": true,
+            "detail": "RGB"
+          },
+          {
+            "name": "dimensions",
+            "ok": true,
+            "detail": "1080x1920 (expected 1080x1920)"
+          },
+          {
+            "name": "aspect_ratio",
+            "ok": true,
+            "detail": "0.562 (Reel cover 9:16)"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "75481 bytes"
+          },
+          {
+            "name": "not_placeholder",
+            "ok": true,
+            "detail": "luminance spread 26.4, 1125 colours"
+          },
+          {
+            "name": "provenance",
+            "ok": true,
+            "detail": "rendered"
+          },
+          {
+            "name": "text_fits",
+            "ok": true,
+            "detail": "no clipped text"
+          },
+          {
+            "name": "contrast",
+            "ok": true,
+            "detail": "minimum 9.3 (WCAG AA 4.5)"
+          }
+        ]
+      },
+      {
+        "role": "reel",
+        "position": 0,
+        "checks": [
+          {
+            "name": "container",
+            "ok": true,
+            "detail": "mov,mp4,m4a,3gp,3g2,mj2"
+          },
+          {
+            "name": "video_codec",
+            "ok": true,
+            "detail": "h264"
+          },
+          {
+            "name": "pixel_format",
+            "ok": true,
+            "detail": "yuv420p"
+          },
+          {
+            "name": "dimensions_9_16",
+            "ok": true,
+            "detail": "1080x1920"
+          },
+          {
+            "name": "frame_rate",
+            "ok": true,
+            "detail": "30.00 fps"
+          },
+          {
+            "name": "duration",
+            "ok": true,
+            "detail": "15.50 s (3-90 s)"
+          },
+          {
+            "name": "video_bitrate",
+            "ok": true,
+            "detail": "1674928 bit/s"
+          },
+          {
+            "name": "audio_codec",
+            "ok": true,
+            "detail": "aac"
+          },
+          {
+            "name": "audio_sample_rate",
+            "ok": true,
+            "detail": "48000"
+          },
+          {
+            "name": "audio_channels",
+            "ok": true,
+            "detail": "2"
+          },
+          {
+            "name": "faststart",
+            "ok": true,
+            "detail": "ftyp moov free mdat"
+          },
+          {
+            "name": "file_size",
+            "ok": true,
+            "detail": "3268089 bytes"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "file": "instagram-reel-cover.jpg",
+        "role": "cover",
+        "position": 0,
+        "bytes": 75481,
+        "sha256": "9aa8616fa15b4d6945dfc77e5800ef7ae1d67e217e4ee1a148ee90472ddd2537",
+        "asset_id": "51ae77ce-70a8-4b48-ad9b-9f59a1cc7b2f",
+        "provenance": "rendered",
+        "template": "brand-card-vertical",
+        "quality_state": "passed",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      {
+        "file": "instagram-reel.mp4",
+        "role": "reel",
+        "position": 0,
+        "bytes": 3268089,
+        "sha256": "4c42c3a40d7869e71f01f176b082335fc980bb354718a462fe84f5159bde1f01",
+        "asset_id": "00cd15e2-f1c6-4a4a-8d79-8d4847f4a15f",
+        "provenance": "rendered",
+        "template": "brand-reel-vertical",
+        "quality_state": "passed",
+        "ffprobe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "profile": "High",
+              "codec_type": "video",
+              "width": 1080,
+              "height": 1920,
+              "pix_fmt": "yuv420p",
+              "r_frame_rate": "30/1"
+            },
+            {
+              "codec_name": "aac",
+              "profile": "LC",
+              "codec_type": "audio",
+              "sample_rate": "48000",
+              "channels": 2,
+              "r_frame_rate": "0/0"
+            }
+          ],
+          "format": {
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "duration": "15.500000",
+            "size": "3268089"
+          }
+        }
+      }
+    ]
+  }
+}

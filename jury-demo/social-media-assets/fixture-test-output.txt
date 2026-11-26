@@ -1,0 +1,40 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\pc\Downloads\Website\Sales engine\apps\api\.venv\Scripts\python.exe
+rootdir: C:\Users\pc\Downloads\Website\Sales engine\apps\api
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 31 items
+
+tests/test_meta_campaign_assembly.py::test_paused_meta_assembly_and_attributed_enquiry PASSED [  3%]
+tests/test_meta_campaign_assembly.py::test_required_and_unsupported_objectives_do_not_call_meta PASSED [  6%]
+tests/test_meta_campaign_assembly.py::test_partial_failure_is_replayed_without_rebuilding_the_campaign PASSED [  9%]
+tests/test_meta_campaign_assembly.py::test_unknown_create_is_not_repeated PASSED [ 12%]
+tests/test_meta_campaign_assembly.py::test_prepared_and_expired_scopes_do_not_release_ads PASSED [ 16%]
+tests/test_meta_campaign_assembly.py::test_spend_limits_still_refuse_activation PASSED [ 19%]
+tests/test_meta_campaign_assembly.py::test_exhausted_limit_still_refuses_activation PASSED [ 22%]
+tests/test_growth_release_gates.py::test_expired_and_revoked_credentials_never_reach_meta PASSED [ 25%]
+tests/test_growth_release_gates.py::test_a_second_scheduler_tick_does_not_publish_twice PASSED [ 29%]
+tests/test_growth_release_gates.py::test_an_unknown_effect_is_reconciled_before_another_post PASSED [ 32%]
+tests/test_growth_release_gates.py::test_organic_metrics_for_one_tenant_do_not_scan_another PASSED [ 35%]
+tests/test_growth_publishing.py::test_demo_scopes_disabled_mode_and_the_flag_never_reach_meta PASSED [ 38%]
+tests/test_growth_publishing.py::test_instagram_image_publishes_once_and_keeps_provider_ids PASSED [ 41%]
+tests/test_growth_publishing.py::test_unknown_publish_result_is_reconciled_without_a_second_post PASSED [ 45%]
+tests/test_growth_publishing.py::test_rate_limits_back_off_and_expired_tokens_need_reconnection PASSED [ 48%]
+tests/test_growth_publishing.py::test_reel_waits_for_meta_processing_then_publishes PASSED [ 51%]
+tests/test_growth_publishing.py::test_facebook_photo_publishes_with_bytes_and_permalink PASSED [ 54%]
+tests/test_growth_publishing.py::test_facebook_reel_uses_the_upload_host_and_waits_for_a_post_id PASSED [ 58%]
+tests/test_growth_publishing.py::test_without_a_grant_only_an_inbox_approval_of_that_creative_publishes PASSED [ 61%]
+tests/test_growth_publishing.py::test_operator_can_clear_an_unknown_result_for_a_new_attempt PASSED [ 64%]
+tests/test_growth_creative.py::test_image_creative_uses_only_approved_facts_and_passes_quality PASSED [ 67%]
+tests/test_growth_creative.py::test_carousel_slides_are_checked_together PASSED [ 70%]
+tests/test_growth_creative.py::test_reel_is_a_validated_vertical_mp4 PASSED [ 74%]
+tests/test_growth_creative.py::test_unsupported_claims_and_sensitive_terms_go_to_a_person PASSED [ 77%]
+tests/test_growth_creative.py::test_quality_gates_refuse_placeholders_fixtures_and_missing_fonts PASSED [ 80%]
+tests/test_growth_creative.py::test_placeholder_check_ignores_link_tokens_and_longer_words PASSED [ 83%]
+tests/test_growth_creative.py::test_policy_approval_needs_auto_schedule_a_grant_and_no_review_reason PASSED [ 87%]
+tests/test_growth_attribution.py::test_tracking_link_click_and_enquiry_attribution_stay_separate PASSED [ 90%]
+tests/test_growth_attribution.py::test_ga4_rows_are_stored_as_returned_and_only_social_rows_are_reported PASSED [ 93%]
+tests/test_growth_attribution.py::test_public_redirect_route_refuses_unknown_tokens PASSED [ 96%]
+tests/test_growth_attribution.py::test_capture_schema_accepts_the_growth_token PASSED [100%]
+
+============================= 31 passed in 26.17s =============================

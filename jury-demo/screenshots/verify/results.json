@@ -1,0 +1,354 @@
+{
+  "results": [
+    {
+      "path": "/",
+      "name": "command-centre",
+      "status": "ok",
+      "ms": 1701,
+      "apiErrors": 0
+    },
+    {
+      "path": "/flow",
+      "name": "revenue-journey",
+      "status": "ok",
+      "ms": 1538,
+      "apiErrors": 0
+    },
+    {
+      "path": "/intelligence",
+      "name": "ai-research",
+      "status": "ok",
+      "ms": 1435,
+      "apiErrors": 0
+    },
+    {
+      "path": "/strategy",
+      "name": "revenue-strategy",
+      "status": "ok",
+      "ms": 1465,
+      "apiErrors": 0
+    },
+    {
+      "path": "/icps",
+      "name": "icps",
+      "status": "ok",
+      "ms": 1447,
+      "apiErrors": 0
+    },
+    {
+      "path": "/market",
+      "name": "market-overview",
+      "status": "ok",
+      "ms": 1505,
+      "apiErrors": 0
+    },
+    {
+      "path": "/market/e5d7de96-6490-499a-8cc0-6d4e65d7a93c",
+      "name": "market-detail",
+      "status": "ok",
+      "ms": 1449,
+      "apiErrors": 0
+    },
+    {
+      "path": "/market/signals",
+      "name": "market-signals",
+      "status": "ok",
+      "ms": 1511,
+      "apiErrors": 0
+    },
+    {
+      "path": "/campaigns",
+      "name": "campaigns",
+      "status": "ok",
+      "ms": 1450,
+      "apiErrors": 0
+    },
+    {
+      "path": "/acquisition",
+      "name": "inbound-acquisition",
+      "status": "ok",
+      "ms": 1472,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth",
+      "name": "growth-command-center",
+      "status": "ok",
+      "ms": 1519,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth/brand",
+      "name": "growth-brand",
+      "status": "ok",
+      "ms": 1474,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth/accounts",
+      "name": "growth-accounts",
+      "status": "ok",
+      "ms": 1546,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth/calendar",
+      "name": "growth-calendar",
+      "status": "ok",
+      "ms": 1590,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth/studio",
+      "name": "growth-studio",
+      "status": "ok",
+      "ms": 1568,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth/performance",
+      "name": "growth-performance",
+      "status": "ok",
+      "ms": 1495,
+      "apiErrors": 0
+    },
+    {
+      "path": "/growth/acceptance",
+      "name": "growth-acceptance",
+      "status": "ok",
+      "ms": 1558,
+      "apiErrors": 0
+    },
+    {
+      "path": "/leads",
+      "name": "leads",
+      "status": "ok",
+      "ms": 1482,
+      "apiErrors": 0
+    },
+    {
+      "path": "/leads/c60d3c2e-3c35-461f-9fcc-19eb5ed5f492",
+      "name": "lead-detail",
+      "status": "ok",
+      "ms": 1507,
+      "apiErrors": 0
+    },
+    {
+      "path": "/accounts",
+      "name": "accounts",
+      "status": "ok",
+      "ms": 1467,
+      "apiErrors": 0
+    },
+    {
+      "path": "/accounts/dbd22e0a-fead-491a-b378-277e491912fc",
+      "name": "account-detail",
+      "status": "ok",
+      "ms": 1476,
+      "apiErrors": 0
+    },
+    {
+      "path": "/contacts",
+      "name": "contacts",
+      "status": "ok",
+      "ms": 1433,
+      "apiErrors": 0
+    },
+    {
+      "path": "/pipeline",
+      "name": "pipeline",
+      "status": "ok",
+      "ms": 1479,
+      "apiErrors": 0
+    },
+    {
+      "path": "/opportunities/422283e5-b0ec-4e20-9756-a75b80cfadf2",
+      "name": "opportunity-detail",
+      "status": "ok",
+      "ms": 1475,
+      "apiErrors": 0
+    },
+    {
+      "path": "/opportunities/ca778712-0a25-4cb3-b56a-058bca7f817c",
+      "name": "opportunity-open",
+      "status": "ok",
+      "ms": 1496,
+      "apiErrors": 0
+    },
+    {
+      "path": "/deals",
+      "name": "deal-risk",
+      "status": "ok",
+      "ms": 1451,
+      "apiErrors": 0
+    },
+    {
+      "path": "/tasks",
+      "name": "work-queue",
+      "status": "ok",
+      "ms": 1449,
+      "apiErrors": 0
+    },
+    {
+      "path": "/commercial",
+      "name": "quotes",
+      "status": "ok",
+      "ms": 1453,
+      "apiErrors": 0
+    },
+    {
+      "path": "/commercial/quotes/fb5b0b2a-18f3-4ca0-b026-071dd5f5773a",
+      "name": "quote-detail",
+      "status": "ok",
+      "ms": 1486,
+      "apiErrors": 0
+    },
+    {
+      "path": "/commercial/proposal",
+      "name": "proposal",
+      "status": "ok",
+      "ms": 1442,
+      "apiErrors": 0
+    },
+    {
+      "path": "/customers",
+      "name": "customers",
+      "status": "ok",
+      "ms": 1464,
+      "apiErrors": 0
+    },
+    {
+      "path": "/customers/dc5b0ae3-0bd1-4acb-888a-e54eae780e67",
+      "name": "customer-detail",
+      "status": "ok",
+      "ms": 1511,
+      "apiErrors": 0
+    },
+    {
+      "path": "/onboarding",
+      "name": "onboarding",
+      "status": "ok",
+      "ms": 1463,
+      "apiErrors": 0
+    },
+    {
+      "path": "/success",
+      "name": "success",
+      "status": "ok",
+      "ms": 1471,
+      "apiErrors": 0
+    },
+    {
+      "path": "/automation/runs",
+      "name": "execution-centre",
+      "status": "ok",
+      "ms": 20911,
+      "apiErrors": 0
+    },
+    {
+      "path": "/automation/approvals",
+      "name": "decision-inbox",
+      "status": "ok",
+      "ms": 1481,
+      "apiErrors": 0
+    },
+    {
+      "path": "/playbooks",
+      "name": "playbooks",
+      "status": "ok",
+      "ms": 1463,
+      "apiErrors": 0
+    },
+    {
+      "path": "/policies",
+      "name": "policies",
+      "status": "ok",
+      "ms": 1450,
+      "apiErrors": 0
+    },
+    {
+      "path": "/forecast",
+      "name": "forecast",
+      "status": "ok",
+      "ms": 1454,
+      "apiErrors": 0
+    },
+    {
+      "path": "/insights/attribution",
+      "name": "attribution",
+      "status": "ok",
+      "ms": 1445,
+      "apiErrors": 0
+    },
+    {
+      "path": "/insights/automation",
+      "name": "automation-performance",
+      "status": "ok",
+      "ms": 1488,
+      "apiErrors": 0
+    },
+    {
+      "path": "/knowledge",
+      "name": "knowledge",
+      "status": "ok",
+      "ms": 1447,
+      "apiErrors": 0
+    },
+    {
+      "path": "/models",
+      "name": "models",
+      "status": "ok",
+      "ms": 2033,
+      "apiErrors": 0
+    },
+    {
+      "path": "/admin/integrations",
+      "name": "integrations",
+      "status": "ok",
+      "ms": 1535,
+      "apiErrors": 0
+    },
+    {
+      "path": "/admin/users",
+      "name": "users",
+      "status": "ok",
+      "ms": 1449,
+      "apiErrors": 0
+    },
+    {
+      "path": "/admin/audit",
+      "name": "audit",
+      "status": "ok",
+      "ms": 1425,
+      "apiErrors": 0
+    },
+    {
+      "path": "/admin/pilot",
+      "name": "readiness",
+      "status": "ok",
+      "ms": 1575,
+      "apiErrors": 0
+    },
+    {
+      "path": "/security",
+      "name": "security",
+      "status": "ok",
+      "ms": 1471,
+      "apiErrors": 0
+    },
+    {
+      "path": "/settings/company",
+      "name": "company",
+      "status": "ok",
+      "ms": 1466,
+      "apiErrors": 0
+    }
+  ],
+  "problems": [
+    {
+      "page": "",
+      "status": 401,
+      "url": "http://localhost:8022/api/v1/auth/refresh"
+    }
+  ]
+}
