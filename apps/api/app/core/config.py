@@ -60,6 +60,10 @@ class Settings(BaseSettings):
     discovery_provider: str = "mock"
     live_demo_enabled: bool = False
     live_demo_candidates_path: str = ""
+    live_demo_batch_size: int = 0
+    showcase_workspace: bool = False
+    showcase_auto_mail: bool = False
+    showcase_mail_recipient: str = ""
     linkedin_access_token: str = ""
     linkedin_ad_account_id: str = ""
     linkedin_ads_mode: str = "mock"

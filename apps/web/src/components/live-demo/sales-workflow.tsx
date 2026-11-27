@@ -226,13 +226,24 @@ export function SalesWorkflow({ run }: { run: number }) {
       return { status: "blocked", service, evidence: "fixture", result: result.reason || "No candidates were returned.", saved: "No people were created.", links: [] };
     }
     const first = result.prospects[0];
+    const links = [{ label: "Open leads", href: "/leads" }, ...(first ? [{ label: `Open ${first.name}`, href: `/leads/${first.lead_id}` }] : [])];
+    if (result.created > 0) {
+      return {
+        status: "completed",
+        service,
+        evidence: "local",
+        result: `${result.reason}\n${result.created} people were saved in this pass.`,
+        saved: `${result.created} new lead records, with the phone and email stored on each person.`,
+        links,
+      };
+    }
     return {
       status: "simulated",
       service,
       evidence: "fixture",
       result: `Live discovery did not run: ${configured.reason}\n${result.reason}\n${result.created} saved, ${duplicates} already on file.`,
       saved: `${result.created} new lead records${duplicates ? `; ${duplicates} matched existing leads and were not recreated` : ""}.`,
-      links: [{ label: "Open leads", href: "/leads" }, ...(first ? [{ label: `Open ${first.name}`, href: `/leads/${first.lead_id}` }] : [])],
+      links,
     };
   }
 

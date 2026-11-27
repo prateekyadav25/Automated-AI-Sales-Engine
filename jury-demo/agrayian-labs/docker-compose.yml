@@ -1,0 +1,166 @@
+# Agrayian AI Labs teacher workspace. It does not touch Northstar on 3020 or the live demo on 3040.
+#
+#   powershell -ExecutionPolicy Bypass -File jury-demo\agrayian-labs\start-agrayian.ps1
+
+name: agrayian-labs
+
+x-api-env: &api-env
+  ENVIRONMENT: development
+  SEED_DEMO: "true"
+  LIVE_DEMO_ENABLED: "true"
+  LIVE_DEMO_CANDIDATES_PATH: /live/candidates.json
+  LIVE_DEMO_BATCH_SIZE: "20"
+  SHOWCASE_WORKSPACE: "true"
+  SHOWCASE_AUTO_MAIL: "true"
+  SHOWCASE_MAIL_RECIPIENT: dt692664@gmail.com
+  DATABASE_URL: postgresql+psycopg://agrayian_app:agrayian@postgres:5432/agrayian
+  DATABASE_ADMIN_URL: postgresql+psycopg://agrayian:jury-local-demo@postgres:5432/agrayian
+  APP_DB_PASSWORD: agrayian
+  REDIS_URL: redis://redis:6379/0
+  S3_ENDPOINT: http://minio:9000
+  OBJECT_STORAGE_PROVIDER: minio
+  S3_ACCESS_KEY: juryminio
+  S3_SECRET_KEY: juryminiosecret
+  S3_BUCKET: agrayian-labs
+  LLM_PROVIDER: mock
+  EMAIL_PROVIDER: gmail
+  CALENDAR_PROVIDER: google
+  GOOGLE_REDIRECT_URI: http://localhost:8062/api/v1/integrations/google/callback
+  DISCOVERY_PROVIDER: mock
+  ENRICHMENT_PROVIDER: mock
+  VOICE_PROVIDER: mock
+  VOICE_CONVERSATION_PROVIDER: mock
+  MEETING_CAPTURE_PROVIDER: mock
+  CHANNEL_SEARCH_PROVIDER: none
+  CHANNEL_SEARCH_BACKGROUND: "false"
+  META_ADS_MODE: disabled
+  LINKEDIN_ADS_MODE: mock
+  META_POSTING_MODE: mock
+  LINKEDIN_POSTING_MODE: mock
+  META_GRAPH_API_VERSION: v26.0
+  SOCIAL_GROWTH_PUBLISH_MODE: disabled
+  SOCIAL_GROWTH_INSIGHTS_MODE: disabled
+  SOCIAL_GROWTH_BRAND_FETCH_MODE: disabled
+  GA4_MODE: disabled
+  PUBLIC_API_BASE_URL: http://localhost:8062
+  CORS_ORIGINS: http://localhost:3060,http://127.0.0.1:3060
+  WEB_APP_ORIGIN: http://localhost:3060
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agrayian
+      POSTGRES_PASSWORD: jury-local-demo
+      POSTGRES_DB: agrayian
+    ports:
+      - "127.0.0.1:5477:5432"
+    volumes:
+      - labs_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrayian -d agrayian"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6422:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: juryminio
+      MINIO_ROOT_PASSWORD: juryminiosecret
+    ports:
+      - "127.0.0.1:9060:9000"
+    volumes:
+      - labs_minio:/data
+
+  api:
+    image: agrayian-labs-api:local
+    pull_policy: never
+    build:
+      context: ../../apps/api
+    restart: unless-stopped
+    env_file: .labs.env
+    environment:
+      <<: *api-env
+    ports:
+      - "127.0.0.1:8062:8000"
+    volumes:
+      - ./fixtures:/live:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.seed &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+
+  worker:
+    image: agrayian-labs-api:local
+    pull_policy: never
+    restart: unless-stopped
+    env_file: .labs.env
+    environment:
+      <<: *api-env
+      SERVICE_ROLE: worker
+    volumes:
+      - ./fixtures:/live:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2 -Q celery,automation,providers,ai,maintenance
+
+  beat:
+    image: agrayian-labs-api:local
+    pull_policy: never
+    restart: unless-stopped
+    env_file: .labs.env
+    environment:
+      <<: *api-env
+      SERVICE_ROLE: beat
+    depends_on:
+      api:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app beat --loglevel=info
+
+  web:
+    image: agrayian-labs-web:local
+    pull_policy: never
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8062
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8062
+    ports:
+      - "127.0.0.1:3060:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  labs_postgres:
+  labs_minio:

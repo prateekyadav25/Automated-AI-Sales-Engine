@@ -259,6 +259,12 @@ def process_inbox_event(db: Session, event: ProviderInboxEvent, *, actor_id: UUI
         event.processed_at = datetime.now(UTC)
         event.status = "processed"
         event.error = ""
+        if event.provider not in {"usage", "support", "finance", "erp", "twilio", "vapi", "exotel"}:
+            from app.services.orchestrator import process_pending_events
+            from app.services.showcase import release_pending_replies
+
+            process_pending_events(db, tenant_id=event.tenant_id, actor_id=actor_id)
+            release_pending_replies(db, tenant_id=event.tenant_id, actor_id=actor_id)
         return "processed"
     except Exception as exc:  # noqa: BLE001
         event.status = "failed" if event.attempts < 5 else "dead_letter"
@@ -306,7 +312,7 @@ def handle_email_received(db: Session, *, tenant_id: UUID, actor_id: UUID, lead:
     classification = classify_reply(subject=message.subject, body=message.body_text)
     message.classification = str(classification["category"])
     message.classification_json = json.dumps(classification, default=str)
-    return route_reply(
+    outcome = route_reply(
         db,
         tenant_id=tenant_id,
         actor_id=actor_id,
@@ -314,6 +320,11 @@ def handle_email_received(db: Session, *, tenant_id: UUID, actor_id: UUID, lead:
         message=message,
         classification=classification,
     )
+    if outcome not in {"self_reply", "bounce", "automated_ignored", "unsubscribed", "paused_ooo"}:
+        from app.services.showcase import continue_after_reply
+
+        continue_after_reply(db, tenant_id=tenant_id, actor_id=actor_id, lead=lead)
+    return outcome
 
 
 def sync_inbound_for_tenant(db: Session, *, tenant_id: UUID, actor_id: UUID) -> int:

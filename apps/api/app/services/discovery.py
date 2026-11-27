@@ -222,6 +222,7 @@ def persist_discovered_lead(
                 first_name=candidate.first_name,
                 last_name=candidate.last_name,
                 email=email,
+                phone=(candidate.phone or "")[:40],
                 title=candidate.title,
                 consent_email=False,
                 opt_out=False,
@@ -234,6 +235,8 @@ def persist_discovered_lead(
         contact_id = contact.id
 
     notes = f"LinkedIn: {candidate.linkedin_url}" if candidate.linkedin_url else ""
+    if candidate.phone:
+        notes = f"Phone: {candidate.phone[:40]}" + (f"\n{notes}" if notes else "")
     lead = Lead(
         tenant_id=tenant_id,
         created_by=actor_id,

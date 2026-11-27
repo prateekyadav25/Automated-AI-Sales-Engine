@@ -93,7 +93,27 @@ def test_fixture_provider_is_labeled_and_never_invents(tmp_path: Path) -> None:
     result = FixtureLeadDiscoveryProvider(str(path)).discover(DiscoveryQuery(max_items=1))
     assert result.provider == FIXTURE_DISCOVERY_PROVIDER and result.is_mock is True and result.connected is False
     assert len(result.candidates) == 1 and result.candidates[0].email.endswith(".example")
+    batched = FixtureLeadDiscoveryProvider(str(path), batch_size=1, skip_refs={"fixture:unit:1"}).discover(DiscoveryQuery(max_items=10))
+    assert len(batched.candidates) == 1
+    assert batched.candidates[0].provider_ref == "fixture:unit:2"
+    assert "last pass" in batched.reason
     assert "Fictional" in result.reason
+
+
+def test_batch_starts_again_after_the_last_person(client: TestClient, live: str, uncapped_northline: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(get_settings(), "live_demo_batch_size", 1)
+    headers = login(client, "admin@northline.demo")
+    first = client.post(f"{BASE}/discovery/test-candidates", headers=headers, json={})
+    second = client.post(f"{BASE}/discovery/test-candidates", headers=headers, json={})
+    third = client.post(f"{BASE}/discovery/test-candidates", headers=headers, json={})
+    assert first.status_code == 200 and second.status_code == 200 and third.status_code == 200
+    assert first.json()["data"]["created"] == 1
+    assert second.json()["data"]["created"] == 1
+    assert "last pass" in second.json()["data"]["reason"]
+    restarted = third.json()["data"]
+    assert restarted["created"] == 1
+    assert restarted["lead_ids"][0] != first.json()["data"]["lead_ids"][0]
+    assert "Started again from the first person" in restarted["reason"]
 
 
 def test_test_candidates_use_real_discovery_scoring_and_dedupe(client: TestClient, live: str, uncapped_northline: None) -> None:

@@ -17,10 +17,14 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.funnel import PublicFormKey
-from app.models.growth import GrowthAccount, GrowthBusinessEvent, GrowthStrategy
+from app.models.growth import GrowthAccount, GrowthBusinessEvent, GrowthCalendarItem, GrowthCreative, GrowthStrategy
 from app.services.audit import emit_event, write_audit
 from app.services.growth.brand import approved_facts, ensure_profile
 from app.services.growth.common import PLATFORM_FORMATS, digest, dumps, iso, loads, now, parse_uuid
+from app.services.growth.governance import withdraw_publish_requests
+
+# Keep in sync with planner.OPEN_STATUSES (avoid importing planner here — circular).
+_OPEN_CALENDAR_STATUSES = ("planned", "creative_ready", "needs_review", "approved", "scheduled", "blocked")
 
 METRICS = ("reach", "engagement", "link_clicks", "enquiries")
 _KEY = re.compile(r"^[a-z0-9][a-z0-9_-]{1,39}$")
@@ -223,6 +227,86 @@ def approve_strategy(db: Session, *, tenant_id: UUID, actor_id: UUID, strategy_i
     )
     emit_event(db, tenant_id=tenant_id, event_type="social_growth.strategy_approved", entity_type="growth_strategy", entity_id=str(row.id), payload={"version": row.version})
     return row
+
+
+def clear_presenter_plan(db: Session, *, tenant_id: UUID, actor_id: UUID) -> dict:
+    """Supersede in-force strategies and withdraw unpublished calendar slots.
+
+    Brand facts and Growth accounts are kept so a presenter can save a new
+    strategy and plan the next 30 days live. Published slots are left alone.
+    """
+    strategies = list(
+        db.scalars(
+            select(GrowthStrategy).where(
+                GrowthStrategy.tenant_id == tenant_id,
+                GrowthStrategy.deleted_at.is_(None),
+                GrowthStrategy.status.in_(["approved", "paused", "draft"]),
+            )
+        ).all()
+    )
+    superseded = 0
+    for row in strategies:
+        before = row.status
+        if before == "superseded":
+            continue
+        row.status = "superseded"
+        superseded += 1
+        write_audit(
+            db,
+            tenant_id=tenant_id,
+            actor_id=actor_id,
+            action="growth.strategy_clear_for_presenter",
+            entity_type="growth_strategy",
+            entity_id=str(row.id),
+            before={"status": before},
+            after={"status": "superseded"},
+        )
+
+    items = list(
+        db.scalars(
+            select(GrowthCalendarItem).where(
+                GrowthCalendarItem.tenant_id == tenant_id,
+                GrowthCalendarItem.deleted_at.is_(None),
+                GrowthCalendarItem.status.in_(_OPEN_CALENDAR_STATUSES),
+                GrowthCalendarItem.publication_id.is_(None),
+            )
+        ).all()
+    )
+    withdrawn = 0
+    for item in items:
+        creative = db.get(GrowthCreative, item.creative_id) if item.creative_id else None
+        if creative is not None and creative.tenant_id == tenant_id and creative.status in {"draft", "needs_review", "approved"}:
+            creative.status = "superseded"
+        withdraw_publish_requests(
+            db,
+            tenant_id=tenant_id,
+            actor_id=actor_id,
+            item_id=item.id,
+            reason="Presenter reset cleared the in-force Social Growth plan.",
+        )
+        item.status = "skipped"
+        item.blocker = "Cleared so a new strategy can be planned live."
+        item.creative_id = None
+        item.tracking_link_id = None
+        # Free the unique (tenant, account, slot_key) so a new plan can reuse the slot.
+        item.slot_key = f"cleared-{item.id}"[:80]
+        item.deleted_at = now()
+        withdrawn += 1
+        write_audit(
+            db,
+            tenant_id=tenant_id,
+            actor_id=actor_id,
+            action="growth.calendar_clear_for_presenter",
+            entity_type="growth_calendar_item",
+            entity_id=str(item.id),
+            after={"status": "skipped", "deleted": True},
+        )
+    db.flush()
+    return {
+        "strategies_superseded": superseded,
+        "slots_cleared": withdrawn,
+        "detail": "No strategy is in force. Brand facts and accounts were kept. Save a new strategy, approve it, then plan the next 30 days.",
+    }
 
 
 def set_strategy_paused(db: Session, *, tenant_id: UUID, actor_id: UUID, paused: bool) -> GrowthStrategy:

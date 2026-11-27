@@ -585,6 +585,9 @@ def seed() -> None:
                 ),
             )
         _ = existing_knowledge
+        from app.services.showcase import install_workspace
+
+        install_workspace(db)
         db.commit()
         print("Seed complete")
     finally:

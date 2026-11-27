@@ -1,6 +1,7 @@
 "use client";
 
 import { Line, Notice, Panel } from "@/components/ds";
+import { SocialHandoffPanel } from "@/components/growth-social-handoff";
 import { AssetPreview, CheckList, GrowthNav, ProvenanceTag, StatusTag } from "@/components/growth-ui";
 import { PageHeader } from "@/components/page-header";
 import { DeniedState, EmptyState, ErrorState, LoadingState } from "@/components/states";
@@ -124,6 +125,7 @@ function CreativeCard({ creative, onChanged }: { creative: Creative; onChanged: 
             </details>
           ))}
           {creative.status === "approved" ? <p className="text-xs text-[var(--muted)]">{creative.review_note || "Approved."}</p> : null}
+          {creative.status === "approved" && can("social_growth.approve") ? <SocialHandoffPanel creative={creative} onDone={onChanged} /> : null}
           {["draft", "needs_review"].includes(creative.status) ? (
             <div className="space-y-2">
               {can("social_growth.approve") ? (
@@ -219,19 +221,21 @@ export default function CreativeStudioPage() {
   const { can } = useAuth();
   const client = useQueryClient();
   const queue = useQuery({ queryKey: ["growth-review"], queryFn: () => growth<Creative[]>("/creatives/review"), enabled: can("social_growth.read") });
+  const ready = useQuery({ queryKey: ["growth-handoff-ready"], queryFn: () => growth<Creative[]>("/creatives/handoff-ready"), enabled: can("social_growth.read") });
   const refresh = () => {
-    for (const key of ["growth-review", "growth-calendar", "growth-overview"]) void client.invalidateQueries({ queryKey: [key] });
+    for (const key of ["growth-review", "growth-handoff-ready", "growth-calendar", "growth-overview"]) void client.invalidateQueries({ queryKey: [key] });
   };
   if (!can("social_growth.read")) return <DeniedState />;
-  if (queue.isLoading) return <LoadingState label="Reading the review queue" />;
+  if (queue.isLoading || ready.isLoading) return <LoadingState label="Reading the review queue" />;
   if (queue.isError) return <ErrorState message={failure(queue.error, "The review queue could not be loaded.")} />;
   const rows = queue.data ?? [];
+  const approved = ready.data ?? [];
   return (
     <div>
       <PageHeader
         eyebrow="Social growth"
         title="Creative studio"
-        subtitle="Captions come from approved facts. Images, carousels, and 9:16 Reels are rendered from the brand template and checked before anyone can approve them. Unsupported claims and sensitive terms always come here."
+        subtitle="Captions come from approved facts. Images, carousels, and 9:16 Reels are rendered from the brand template and checked before anyone can approve them. Unsupported claims and sensitive terms always come here. Approved creatives can be posted through the older live Social Posts path."
       />
       <GrowthNav />
       <div className="space-y-6">
@@ -244,6 +248,23 @@ export default function CreativeStudioPage() {
             </div>
           ))
         )}
+        <Panel title="Approved · post via live Social">
+          <p className="mb-3 text-sm text-[var(--muted)]">
+            These creatives already passed review. Posting here uses Meta/LinkedIn organic credentials and writes rows on /social. Growth Meta publish stays off.
+          </p>
+          {ready.isError ? <ErrorState message={failure(ready.error, "Approved creatives could not be loaded.")} /> : null}
+          {approved.length === 0 ? (
+            <p className="text-sm text-[var(--muted)]">No approved creatives are ready. Produce and approve one from the calendar.</p>
+          ) : (
+            <div className="space-y-6">
+              {approved.map((creative) => (
+                <div key={creative.id} data-testid="growth-handoff-creative" data-creative-id={creative.id}>
+                  <CreativeCard creative={creative} onChanged={refresh} />
+                </div>
+              ))}
+            </div>
+          )}
+        </Panel>
         <GrantsPanel />
       </div>
     </div>

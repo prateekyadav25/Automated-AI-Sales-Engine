@@ -43,11 +43,13 @@ def _keyword_category(text: str) -> ReplyCategory | None:
         return "NOT_NOW"
     if any(token in body for token in ("let's meet", "lets meet", "can we meet", "could we meet", "book time", "schedule a call", "available to meet")):
         return "MEETING_REQUEST"
+    if any(token in body for token in ("i accept", "we accept", "accept the", "accepted", "go ahead", "let's proceed", "lets proceed", "move ahead", "let's move", "lets move")):
+        return "POSITIVE_INTEREST"
     if any(token in body for token in ("interested", "sounds good", "tell me more", "send more")):
         return "POSITIVE_INTEREST"
     if any(token in body for token in ("too expensive", "already have a vendor", "not a fit", "no budget")):
         return "OBJECTION"
-    if "?" in body:
+    if "?" in body or any(token in body for token in ("explain", "what it is", "what is it", "more about", "how does", "how do")):
         return "QUESTION"
     return None
 

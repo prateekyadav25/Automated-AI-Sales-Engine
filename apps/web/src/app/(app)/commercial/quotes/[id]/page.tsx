@@ -5,7 +5,7 @@ import { DeniedState, ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui";
 import { StatusPill } from "@/components/workspace-ui";
 import { useAuth } from "@/lib/auth";
-import type { CommercialClose, Quote } from "@/lib/types";
+import type { CommercialClose, Opportunity, Quote } from "@/lib/types";
 import { api } from "@agrayian/sdk";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -32,9 +32,31 @@ export default function QuotePage() {
     queryFn: async () => (await api<CommercialClose>(`/api/v1/opportunities/${query.data?.opportunity_id}/commercial`)).data,
     enabled: can("opportunities.read") && Boolean(query.data?.opportunity_id),
   });
+  const refresh = () => {
+    void client.invalidateQueries({ queryKey: ["quote", params.id] });
+    void client.invalidateQueries({ queryKey: ["opportunity-commercial"] });
+  };
+  const issue = useMutation({
+    mutationFn: () => api(`/api/v1/lifecycle/quotes/${params.id}/issue`, { method: "POST", body: "{}" }),
+    onSuccess: refresh,
+  });
   const accept = useMutation({
-    mutationFn: () => api(`/api/v1/workflow/quotes/${params.id}/accept`, { method: "POST", body: JSON.stringify({ note: "" }) }),
-    onSuccess: () => void client.invalidateQueries({ queryKey: ["quote", params.id] }),
+    mutationFn: async () => {
+      const opportunity = (await api<Opportunity>(`/api/v1/opportunities/${query.data?.opportunity_id}`)).data;
+      const contacts = (await api<{ id: string; email: string }[]>(`/api/v1/contacts?account_id=${opportunity?.account_id ?? ""}&page_size=20`)).data ?? [];
+      const person = contacts.find((item) => item.email) ?? contacts[0];
+      return api(`/api/v1/workflow/quotes/${params.id}/accept`, {
+        method: "POST",
+        body: JSON.stringify({
+          note: "The client accepted the product.",
+          contact_id: person?.id ?? null,
+          relationship: "buyer",
+          source: "manual",
+          evidence: "The client agreed to the product.",
+        }),
+      });
+    },
+    onSuccess: refresh,
   });
   if (!can("commercial.read")) return <DeniedState />;
   if (query.isLoading) return <LoadingState label="Opening the quote" />;
@@ -49,8 +71,12 @@ export default function QuotePage() {
         nextHref="/commercial/proposal"
         nextLabel="Proposal"
         actions={
-          can("commercial.write") && quote.status === "approved" ? (
+          can("commercial.write") && quote.status === "draft" ? (
+            <Button onClick={() => issue.mutate()} disabled={issue.isPending}>Issue quote</Button>
+          ) : can("commercial.write") && quote.status === "approved" ? (
             <Button onClick={() => accept.mutate()} disabled={accept.isPending}>Accept</Button>
+          ) : quote.status === "accepted" ? (
+            <Link href={`/opportunities/${quote.opportunity_id}`}>Close won on the opportunity</Link>
           ) : null
         }
       />
@@ -60,6 +86,7 @@ export default function QuotePage() {
           <p>Approval and delivery are tracked separately. Editing material terms invalidates the authorization.</p>
         </div>
       </div>
+      {issue.isError ? <p className="tag bad">{(issue.error as Error).message}</p> : null}
       {accept.isError ? <p className="tag bad">{(accept.error as Error).message}</p> : null}
       <div className="ds-grid wide">
         <section className="panel">

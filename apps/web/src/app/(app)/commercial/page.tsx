@@ -36,8 +36,26 @@ export default function CommercialPage() {
     queryFn: async () => (await api<Opportunity[]>("/api/v1/opportunities")).data ?? [],
     enabled: can("opportunities.read") && open,
   });
+  const issue = useMutation({
+    mutationFn: (quoteId: string) => api(`/api/v1/lifecycle/quotes/${quoteId}/issue`, { method: "POST", body: "{}" }),
+    onSuccess: () => void client.invalidateQueries({ queryKey: ["quotes"] }),
+  });
   const accept = useMutation({
-    mutationFn: (quoteId: string) => api(`/api/v1/workflow/quotes/${quoteId}/accept`, { method: "POST", body: JSON.stringify({ note: "" }) }),
+    mutationFn: async (row: Quote) => {
+      const opportunity = (await api<Opportunity>(`/api/v1/opportunities/${row.opportunity_id}`)).data;
+      const contacts = (await api<{ id: string; email: string }[]>(`/api/v1/contacts?account_id=${opportunity?.account_id ?? ""}&page_size=20`)).data ?? [];
+      const person = contacts.find((item) => item.email) ?? contacts[0];
+      return api(`/api/v1/workflow/quotes/${row.id}/accept`, {
+        method: "POST",
+        body: JSON.stringify({
+          note: "The client accepted the product.",
+          contact_id: person?.id ?? null,
+          relationship: "buyer",
+          source: "manual",
+          evidence: "The client agreed to the product.",
+        }),
+      });
+    },
     onSuccess: () => void client.invalidateQueries({ queryKey: ["quotes"] }),
   });
   const create = useMutation({
@@ -102,9 +120,11 @@ export default function CommercialPage() {
                   key: "next",
                   header: "Next step",
                   cell: (row) =>
-                    can("commercial.write") && row.status === "approved" ? (
-                      <Button variant="line" onClick={() => accept.mutate(row.id)}>Accept</Button>
-                    ) : row.status === "accepted" ? "Recorded" : row.approval_required ? "Authorize discount" : "Review version",
+                    can("commercial.write") && row.status === "draft" ? (
+                      <Button variant="line" onClick={() => issue.mutate(row.id)}>Issue</Button>
+                    ) : can("commercial.write") && row.status === "approved" ? (
+                      <Button variant="line" onClick={() => accept.mutate(row)}>Accept</Button>
+                    ) : row.status === "accepted" ? "Accepted" : row.approval_required ? "Authorize discount" : "Review version",
                 },
               ]}
             />

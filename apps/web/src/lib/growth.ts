@@ -201,6 +201,27 @@ export type CalendarItem = {
   publication: { id: string; status: string; external_id: string; permalink: string; provenance: string; last_error: string } | null;
 };
 
+export type SocialHandoffPost = {
+  id: string;
+  channel: string;
+  status: string;
+  provider: string;
+  external_id: string;
+  permalink: string;
+  is_mock: boolean;
+  error: string;
+};
+
+export type SocialHandoff = {
+  id: string;
+  title: string;
+  status: string;
+  created_at: string;
+  posts: SocialHandoffPost[];
+  skipped: { channel: string; reason: string }[];
+  note: string;
+};
+
 export type Creative = {
   id: string;
   item_id: string;
@@ -228,6 +249,7 @@ export type Creative = {
   item_status: string;
   brief: Brief;
   assets: GrowthAsset[];
+  social_handoffs?: SocialHandoff[];
 };
 
 export type Grant = { id: string; name: string; platform: string; mode: string; volume_cap: number; status: string; expires_at: string; published_last_24h: number };

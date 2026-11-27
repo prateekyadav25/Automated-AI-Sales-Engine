@@ -20,7 +20,9 @@ from app.models.autonomy import AutopilotSettings
 from app.models.crm import ICP, Account, Contact, Lead, Opportunity
 from app.models.execution import JourneyLink
 from app.models.identity import DomainEvent
+from app.models.integrations import EmailMessage
 from app.services.audit import emit_event
+from app.services.mail_origin import headers_of, message_origin
 
 RULES_VERSION = "heuristics-v2"
 OBSERVATION_WINDOW_DAYS = 90
@@ -163,6 +165,55 @@ def _profile_facts(lead: Lead, account: Account | None, icp: ICP | None) -> list
     ]
 
 
+def _reply_signals(db: Session, tenant_id: UUID, lead: Lead) -> tuple[bool, bool, str]:
+    """A stored human reply, whether a meeting was invited, and a short excerpt."""
+    email = (lead.email or "").strip().casefold()
+    inbound = db.scalars(
+        select(EmailMessage).where(
+            EmailMessage.tenant_id == tenant_id,
+            EmailMessage.deleted_at.is_(None),
+            EmailMessage.direction == "inbound",
+        )
+    ).all()
+    excerpts: list[str] = []
+    they_asked = False
+    for row in inbound:
+        sender = row.from_addr.casefold()
+        if email not in sender and row.lead_id != lead.id:
+            continue
+        if email and email not in sender:
+            continue
+        origin = message_origin(
+            from_addr=row.from_addr,
+            subject=row.subject,
+            body=row.body_text,
+            headers=headers_of(row),
+        )
+        if origin != "human":
+            continue
+        text = f"{row.subject}\n{row.body_text}"
+        excerpts.append((row.body_text or row.subject or "").strip())
+        they_asked = they_asked or meeting_requested_in_text(text)
+    if not excerpts:
+        return False, False, ""
+    outbound = db.scalars(
+        select(EmailMessage).where(
+            EmailMessage.tenant_id == tenant_id,
+            EmailMessage.deleted_at.is_(None),
+            EmailMessage.direction == "outbound",
+            EmailMessage.status == "SENT",
+        )
+    ).all()
+    outbound = [row for row in outbound if (email and email in (row.to_addrs or "").casefold()) or row.lead_id == lead.id]
+    invited = any(
+        meeting_requested_in_text(f"{row.subject}\n{row.body_text}")
+        or "short call" in (row.body_text or "").casefold()
+        or "working session" in (row.body_text or "").casefold()
+        for row in outbound
+    )
+    return True, they_asked or invited, excerpts[0][:180]
+
+
 def _known(fact: Fact) -> bool:
     return fact.fact_class != "unknown"
 
@@ -210,6 +261,7 @@ def decide_assessment(
     rules: dict | None = None,
     has_account: bool = False,
     grant_id: str = "",
+    replied: bool = False,
 ) -> dict:
     """Return the four decisions. grant_id is ignored on purpose."""
     _ = grant_id
@@ -243,7 +295,7 @@ def decide_assessment(
     enquiry = source in INBOUND_SOURCES or (source != "ai_discovery" and bool(notes.strip()))
     asked = meeting_requested or meeting_requested_in_text(notes)
     eligible_identity = identity == "resolved" and not not_a_fit
-    response_eligible = bool(consent_email and not opt_out and eligible_identity and enquiry)
+    response_eligible = bool(consent_email and not opt_out and eligible_identity and (enquiry or replied))
     meeting_eligible = bool(asked and not opt_out and eligible_identity and (consent_email or meeting_requested))
 
     sales_qualified = False
@@ -349,6 +401,19 @@ def assess_and_store(
     bound_icp = db.get(ICP, lead.icp_id) if lead.icp_id else None
     if bound_icp is None or bound_icp.tenant_id != tenant_id or bound_icp.deleted_at is not None:
         bound_icp = _default_icp(db, tenant_id) if lead.icp_id is None else None
+    replied, they_asked, reply_excerpt = _reply_signals(db, tenant_id, lead)
+    if reply_excerpt:
+        overrides = [
+            *(overrides or []),
+            _fact(
+                "business_need",
+                "observed",
+                "Asked about the products",
+                "present",
+                source="inbound_email",
+                excerpt=reply_excerpt,
+            ),
+        ]
     facts = derive_facts(lead, account, bound_icp, overrides=overrides)
     decision = decide_assessment(
         facts=facts,
@@ -358,7 +423,8 @@ def assess_and_store(
         company_name=lead.company_name or "",
         source=lead.source or "",
         notes=lead.notes or "",
-        meeting_requested=meeting_requested,
+        meeting_requested=meeting_requested or they_asked,
+        replied=replied,
         rules=sales_rules_from_settings(settings),
         has_account=account is not None,
         grant_id=grant_id,

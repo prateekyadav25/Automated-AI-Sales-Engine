@@ -31,6 +31,23 @@ type Assessment = {
   next_action: string;
   facts: AssessmentFact[];
 };
+type DealStep = { key: string; label: string; state: string; detail: string };
+type DealPath = {
+  stage: string;
+  summary: string;
+  steps: DealStep[];
+  opportunity_id?: string | null;
+  quote_id?: string | null;
+  customer_id?: string | null;
+  quote_status?: string;
+  quote_total?: string;
+  quote_currency?: string;
+  opportunity_url?: string;
+  quote_url?: string;
+  customer_url?: string;
+  onboarding_url?: string;
+  mail_started?: boolean;
+};
 type NextAction = { action?: string; reason?: string; steps?: string[] };
 type WrittenDraft = { subject?: string; body?: string; note?: string };
 type TeamMember = { id: string; name: string; email: string; team_name?: string };
@@ -54,6 +71,12 @@ export default function LeadDetailPage() {
     queryKey: ["lead-assessment", params.id],
     queryFn: async () => (await api<Assessment>(`/api/v1/leads/${params.id}/assessment`)).data,
     enabled: can("leads.read"),
+  });
+  const dealPath = useQuery({
+    queryKey: ["lead-deal-path", params.id],
+    queryFn: async () => (await api<DealPath>(`/api/v1/leads/${params.id}/deal-path`)).data,
+    enabled: can("leads.read"),
+    refetchInterval: 4000,
   });
   const meetings = useQuery({
     queryKey: ["meetings"],
@@ -133,6 +156,15 @@ export default function LeadDetailPage() {
       void client.invalidateQueries({ queryKey: ["activities", "lead", params.id] });
     },
   });
+  const startMail = useMutation({
+    mutationFn: () => api<{ started: boolean; note: string }>(`/api/v1/leads/${params.id}/start-mailing`, { method: "POST" }),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ["lead", params.id] });
+      void client.invalidateQueries({ queryKey: ["lead-deal-path", params.id] });
+      void client.invalidateQueries({ queryKey: ["lead-assessment", params.id] });
+      void client.invalidateQueries({ queryKey: ["activities", "lead", params.id] });
+    },
+  });
   const draft = useMutation({
     mutationFn: () =>
       api("/api/v1/ai/drafts/email", {
@@ -175,10 +207,44 @@ export default function LeadDetailPage() {
                 Recalculate score now
               </Button>
             ) : null}
+            {can("leads.write") && dealPath.data && !dealPath.data.mail_started ? (
+              <Button onClick={() => startMail.mutate()} disabled={startMail.isPending}>
+                {startMail.isPending ? "Starting…" : "Start the mailing sequence"}
+              </Button>
+            ) : null}
             {can("ai.draft") ? <Button onClick={() => draft.mutate()}>Draft email</Button> : null}
           </>
         }
       />
+      {dealPath.data ? (
+        <section className="panel" style={{ marginBottom: 16 }} data-testid="deal-path">
+          <header className="panel-head"><h2>Find, connect, sell, close, succeed</h2></header>
+          <div className="panel-body">
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+              {dealPath.data.steps.map((step) => (
+                <Badge key={step.key} tone={step.state === "done" ? "ok" : step.state === "now" ? "gold" : "neutral"}>
+                  {step.state === "done" ? "Done · " : step.state === "now" ? "Now · " : ""}
+                  {step.label}
+                </Badge>
+              ))}
+            </div>
+            <p className="text-sm leading-6">{dealPath.data.summary}</p>
+            {startMail.data?.data?.note ? <p className="mt-2 text-sm leading-6">{startMail.data.data.note}</p> : null}
+            {startMail.isError ? <p className="mt-2 text-sm leading-6">The mailing sequence did not start.</p> : null}
+            {dealPath.data.quote_total ? (
+              <p className="mt-2 text-sm text-[var(--muted)]">
+                Quotation {dealPath.data.quote_status || "recorded"} · {dealPath.data.quote_currency} {dealPath.data.quote_total}
+              </p>
+            ) : null}
+            <div className="mt-3" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              {dealPath.data.opportunity_id ? <Go href={`/opportunities/${dealPath.data.opportunity_id}`}>Open the deal</Go> : null}
+              {dealPath.data.quote_id ? <Go href={`/commercial/quotes/${dealPath.data.quote_id}`}>Open the quotation</Go> : null}
+              {dealPath.data.customer_id ? <Go href={`/customers/${dealPath.data.customer_id}`}>Open the customer</Go> : null}
+              {dealPath.data.onboarding_url ? <Go href="/onboarding">Open onboarding</Go> : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
       {assessment.isLoading ? <LoadingState label="Loading the assessment" /> : null}
       {assessment.isError ? <ErrorState message="The assessment could not be loaded." /> : null}
       {assessment.data ? (

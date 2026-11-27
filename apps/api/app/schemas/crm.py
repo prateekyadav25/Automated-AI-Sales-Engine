@@ -124,6 +124,32 @@ class LeadOut(LeadIn):
     native_review: str = ""
 
 
+class DealPathStepOut(APIModel):
+    key: str
+    label: str
+    state: str
+    detail: str
+
+
+class DealPathOut(APIModel):
+    stage: str
+    summary: str
+    steps: list[DealPathStepOut]
+    lead_id: UUID
+    opportunity_id: UUID | None = None
+    quote_id: UUID | None = None
+    customer_id: UUID | None = None
+    quote_status: str = ""
+    quote_total: str = ""
+    quote_currency: str = ""
+    lead_url: str = ""
+    opportunity_url: str = ""
+    quote_url: str = ""
+    customer_url: str = ""
+    onboarding_url: str = ""
+    mail_started: bool = False
+
+
 class LeadAssigneeOut(APIModel):
     id: UUID
     name: str

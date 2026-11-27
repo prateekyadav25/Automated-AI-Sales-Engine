@@ -134,6 +134,8 @@ def execute_email_send(
             payload["subject"] = payload_patch["subject"]
         if payload_patch.get("body"):
             payload["body"] = payload_patch["body"]
+        if payload_patch.get("thread_id"):
+            payload["thread_id"] = payload_patch["thread_id"]
         approval.payload_json = json.dumps(payload, default=str)
     existing = persisted_send_for_approval(db, tenant_id, approval.id)
     if existing is not None and existing.status == "SENT":

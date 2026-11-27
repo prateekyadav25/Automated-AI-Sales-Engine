@@ -171,6 +171,27 @@ def test_industry_and_persona_do_not_sales_qualify() -> None:
     assert decision["sales_qualified"] is False
 
 
+def test_a_reply_makes_a_discovered_lead_eligible_to_answer_and_meet() -> None:
+    decision = decide_assessment(
+        facts=[],
+        consent_email=True,
+        opt_out=False,
+        email="dt692664@gmail.com",
+        company_name="OHA Systems",
+        source="ai_discovery",
+        notes="",
+        meeting_requested=True,
+        replied=True,
+        rules=DEFAULT_SALES_RULES,
+        has_account=True,
+    )
+    assert decision["response_eligible"] is True
+    assert decision["meeting_eligible"] is True
+    assert decision["outbound_eligible"] is True
+    assert decision["next_action"] == "book_discovery_meeting"
+    assert decision["sales_qualified"] is False
+
+
 def test_discovered_lead_with_a_grant_is_not_response_eligible(client: TestClient) -> None:
     headers = login(client)
     db = get_session()

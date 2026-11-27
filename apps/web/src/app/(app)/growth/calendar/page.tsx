@@ -1,15 +1,17 @@
 "use client";
 
 import { Line, Notice, Panel } from "@/components/ds";
+import { SocialHandoffPanel } from "@/components/growth-social-handoff";
 import { GrowthNav, ProvenanceTag, StatusTag } from "@/components/growth-ui";
 import { PageHeader } from "@/components/page-header";
 import { DeniedState, EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Button, CheckField, Field, Input, Select, Textarea } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { when } from "@/lib/format";
-import { growth, send, type BrandFact, type BrandView, type BusinessEvent, type CalendarItem, type GrowthAccount, type Pillar, type Strategy, type StrategyView } from "@/lib/growth";
+import { growth, send, type BrandFact, type BrandView, type BusinessEvent, type CalendarItem, type Creative, type GrowthAccount, type Pillar, type Strategy, type StrategyView } from "@/lib/growth";
 import { ApiError } from "@agrayian/sdk";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 const PLATFORM_FORMATS: Record<string, string[]> = { instagram: ["image", "carousel", "reel"], facebook: ["image", "carousel", "reel", "text"] };
@@ -376,9 +378,24 @@ function BriefDetails({ item }: { item: CalendarItem }) {
   );
 }
 
+function CalendarHandoff({ creativeId }: { creativeId: string }) {
+  const creative = useQuery({
+    queryKey: ["growth-creative", creativeId],
+    queryFn: () => growth<Creative>(`/creatives/${creativeId}`),
+  });
+  if (creative.isLoading) return <p className="mt-2 text-xs text-[var(--muted)]">Loading creative…</p>;
+  if (creative.isError || !creative.data) return <ErrorState message={failure(creative.error, "The creative could not be loaded.")} />;
+  return (
+    <div className="mt-3">
+      <SocialHandoffPanel creative={creative.data} onDone={() => void creative.refetch()} />
+    </div>
+  );
+}
+
 function CalendarList({ items, onChanged }: { items: CalendarItem[]; onChanged: () => void }) {
   const { can } = useAuth();
   const [open, setOpen] = useState<string | null>(null);
+  const [handoff, setHandoff] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const act = useMutation({
     mutationFn: async ({ id, path, body }: { id: string; path: string; body?: unknown }) => {
@@ -432,6 +449,16 @@ function CalendarList({ items, onChanged }: { items: CalendarItem[]; onChanged: 
                       Schedule
                     </Button>
                   ) : null}
+                  {can("social_growth.approve") && item.creative?.status === "approved" ? (
+                    <Button type="button" variant="ghost" onClick={() => setHandoff(handoff === item.id ? null : item.id)}>
+                      {handoff === item.id ? "Hide live Social" : "Post via live Social"}
+                    </Button>
+                  ) : null}
+                  {item.creative?.status === "approved" ? (
+                    <Link className="inline-flex items-center text-xs text-brand" href="/growth/studio">
+                      Open studio
+                    </Link>
+                  ) : null}
                   {can("social_growth.write") && !["published", "publishing", "skipped"].includes(item.status) ? (
                     <Button type="button" variant="ghost" disabled={act.isPending} onClick={() => act.mutate({ id: item.id, path: "skip", body: { reason: "Skipped from the calendar." } })}>
                       Skip
@@ -439,6 +466,7 @@ function CalendarList({ items, onChanged }: { items: CalendarItem[]; onChanged: 
                   ) : null}
                 </div>
                 {notes[item.id] ? <p className="mt-1 text-xs text-[var(--muted)]">{notes[item.id]}</p> : null}
+                {handoff === item.id && item.creative ? <CalendarHandoff creativeId={item.creative.id} /> : null}
                 {open === item.id ? <BriefDetails item={item} /> : null}
               </li>
             ))}

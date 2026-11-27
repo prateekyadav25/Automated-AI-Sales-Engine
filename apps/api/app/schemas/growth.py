@@ -113,6 +113,12 @@ class ReviewIn(BaseModel):
     note: str = ""
 
 
+class SocialHandoffIn(BaseModel):
+    channels: list[str] = Field(default_factory=list, max_length=3)
+    confirm_live: bool = False
+    note: str = Field(default="", max_length=1000)
+
+
 class GrowthGrantIn(BaseModel):
     platform: str
     volume_cap: int

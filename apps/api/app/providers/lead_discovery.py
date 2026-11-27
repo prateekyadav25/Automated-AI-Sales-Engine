@@ -58,6 +58,7 @@ class DiscoveredLead:
     confidence: int = 0
     source_url: str = ""
     company_website: str = ""
+    phone: str = ""
 
 
 @dataclass(frozen=True)
@@ -203,8 +204,10 @@ FIXTURE_DISCOVERY_PROVIDER = "fixture-test-candidates"
 class FixtureLeadDiscoveryProvider:
     """Labeled test candidates read from a file of fictional people. No vendor is called."""
 
-    def __init__(self, path: str) -> None:
+    def __init__(self, path: str, *, batch_size: int = 0, skip_refs: set[str] | None = None) -> None:
         self.path = Path(path)
+        self.batch_size = max(batch_size, 0)
+        self.skip_refs = skip_refs or set()
 
     def health(self) -> dict[str, Any]:
         ready = self.path.is_file()
@@ -218,6 +221,12 @@ class FixtureLeadDiscoveryProvider:
                 else "The test candidate file is not configured."
             ),
         }
+
+    def file_refs(self) -> set[str]:
+        rows = self._rows()
+        if not rows:
+            return set()
+        return {ref for row in rows if (ref := _text(row, "provider_ref"))}
 
     def _rows(self) -> list[dict[str, Any]] | None:
         try:
@@ -240,6 +249,24 @@ class FixtureLeadDiscoveryProvider:
                 reason="The test candidate file could not be read. No people were created.",
                 failure_class="CONFIGURATION",
             )
+        total = len(rows)
+        pending = [row for row in rows if _text(row, "provider_ref") not in self.skip_refs]
+        if self.batch_size > 0:
+            chosen = pending[: self.batch_size]
+            remaining = max(total - (total - len(pending)) - len(chosen), 0)
+            if chosen and remaining == 0:
+                reason = (
+                    f"This pass returned {len(chosen)} people. "
+                    "That was the last pass. The next click starts again from the first person."
+                )
+            else:
+                reason = (
+                    f"This pass returned {len(chosen)} people. {remaining} of {total} are still in the queue. "
+                    "Run discovery again for the next pass."
+                )
+        else:
+            chosen = pending[: max(query.max_items, 0)]
+            reason = f"{len(chosen)} labeled test candidates from {self.path.name}. Fictional people, not a vendor search."
         candidates = [
             DiscoveredLead(
                 first_name=_text(row, "first_name"),
@@ -251,15 +278,16 @@ class FixtureLeadDiscoveryProvider:
                 provider_ref=_text(row, "provider_ref"),
                 confidence=int(row.get("confidence") or 0),
                 company_website=_text(row, "company_website"),
+                phone=_text(row, "phone"),
             )
-            for row in rows
-        ][: max(query.max_items, 0)]
+            for row in chosen
+        ]
         return DiscoveryResult(
             candidates=candidates,
             provider=FIXTURE_DISCOVERY_PROVIDER,
             is_mock=True,
             connected=False,
-            reason=f"{len(candidates)} labeled test candidates from {self.path.name}. Fictional people, not a vendor search.",
+            reason=reason,
         )
 
 

@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.crm import ICP, Account, Lead, LeadScore
+from app.services.assessment import _reply_signals
 from app.services.audit import emit_event
 
 PERSONA_TITLES = {
@@ -72,6 +73,12 @@ def score_lead(db: Session, lead: Lead, *, emit: bool = True, correlation_id: st
 
     buying_trigger = 10 if lead.has_buying_trigger else 2
     reasons.append("Buying trigger present" if lead.has_buying_trigger else "No buying trigger recorded")
+    replied, _meeting, _excerpt = _reply_signals(db, lead.tenant_id, lead)
+    if replied:
+        intent = max(intent, 14)
+        engagement = max(engagement, 16)
+        buying_trigger = max(buying_trigger, 8)
+        reasons.append("A human reply is stored, so intent, engagement, and the buying signal rise")
 
     created = lead.created_at or datetime.now(UTC)
     if created.tzinfo is None:

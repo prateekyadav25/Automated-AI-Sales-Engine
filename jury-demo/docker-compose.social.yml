@@ -5,9 +5,11 @@
 #
 #   powershell -ExecutionPolicy Bypass -File jury-demo/start-social-demo.ps1
 #
-# No .env file is loaded. Every provider is mock or disabled. All ports bind to
-# 127.0.0.1. Social publishing, Meta ads, insights, GA4 and website reading stay off.
-# Beat is not started, so nothing changes in the background between rehearsals.
+# Organic Meta/LinkedIn posting modes are live so approved Growth creatives can be
+# handed off to the older Social Posts path. Tokens come from the repo root .env
+# (env_file); they are not committed. SOCIAL_GROWTH_PUBLISH_MODE stays disabled, so
+# Growth itself never calls Meta. Ads, insights, GA4 and website reading stay off.
+# Beat is not started. All ports bind to 127.0.0.1.
 
 name: agrayian-social
 
@@ -36,8 +38,8 @@ x-api-env: &api-env
   CHANNEL_SEARCH_BACKGROUND: "false"
   META_ADS_MODE: disabled
   LINKEDIN_ADS_MODE: mock
-  META_POSTING_MODE: mock
-  LINKEDIN_POSTING_MODE: mock
+  META_POSTING_MODE: live
+  LINKEDIN_POSTING_MODE: live
   META_GRAPH_API_VERSION: v26.0
   SOCIAL_GROWTH_PUBLISH_MODE: disabled
   SOCIAL_GROWTH_INSIGHTS_MODE: disabled
@@ -92,6 +94,9 @@ services:
     image: agrayian-jury-api:local
     pull_policy: never
     restart: unless-stopped
+    env_file:
+      - path: ../.env
+        required: false
     environment:
       <<: *api-env
     ports:
@@ -118,6 +123,9 @@ services:
     image: agrayian-jury-api:local
     pull_policy: never
     restart: unless-stopped
+    env_file:
+      - path: ../.env
+        required: false
     environment:
       <<: *api-env
       SERVICE_ROLE: worker

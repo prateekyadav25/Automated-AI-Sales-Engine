@@ -126,6 +126,23 @@ def sales_context(db: Session, *, tenant_id: UUID) -> dict:
     }
 
 
+def _retire_search_leads(db: Session, tenant_id: UUID, refs: set[str]) -> None:
+    """Hide one finished search pass so the next click can store the first people again."""
+    if not refs:
+        return
+    now = datetime.now(UTC)
+    leads = db.scalars(
+        select(Lead).where(
+            Lead.tenant_id == tenant_id,
+            Lead.deleted_at.is_(None),
+            Lead.provider_ref.in_(refs),
+        )
+    ).all()
+    for lead in leads:
+        lead.deleted_at = now
+    db.flush()
+
+
 def run_test_candidates(
     db: Session,
     *,
@@ -141,21 +158,43 @@ def run_test_candidates(
             status_code=status.HTTP_409_CONFLICT,
             detail="A live discovery provider is connected. Run live discovery instead of test candidates.",
         )
-    path = get_settings().live_demo_candidates_path
+    settings = get_settings()
+    path = settings.live_demo_candidates_path
     if not path:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="LIVE_DEMO_CANDIDATES_PATH is not set.")
+    batch = max(settings.live_demo_batch_size, 0)
+    provider = FixtureLeadDiscoveryProvider(path)
+    restarted = False
+    if batch > 0:
+        stored = db.scalars(
+            select(Lead.provider_ref).where(
+                Lead.tenant_id == tenant_id,
+                Lead.deleted_at.is_(None),
+                Lead.provider_ref != "",
+            )
+        ).all()
+        provider.batch_size = batch
+        provider.skip_refs = {ref for ref in stored if ref}
+        file_refs = provider.file_refs()
+        if file_refs and file_refs <= provider.skip_refs:
+            _retire_search_leads(db, tenant_id, file_refs)
+            provider.skip_refs -= file_refs
+            restarted = True
     result = run_discovery(
         db,
         tenant_id=tenant_id,
         actor_id=actor_id,
         correlation_id=correlation_id,
-        provider=FixtureLeadDiscoveryProvider(path),
+        provider=provider,
         operating_plan_id=operating_plan_id,
         icp_id=icp_id,
+        enforce_budget=batch <= 0,
     )
     if not result.get("execution_blocked") and result.get("next_action") not in {"choose_operating_plan", "choose_icp"}:
         process_pending_events(db, tenant_id=tenant_id, actor_id=actor_id)
         result = annotate_prospects(db, tenant_id, result)
+        if restarted:
+            result["reason"] = f"Started again from the first person. {result.get('reason', '')}".strip()
     result["configured_provider"] = configured
     return result
 

@@ -351,6 +351,9 @@ def owned_creative(db: Session, tenant_id: UUID, creative_id: UUID) -> GrowthCre
 
 
 def creative_view(db: Session, tenant_id: UUID, row: GrowthCreative) -> dict:
+    # Lazy import: handoff_social imports creative_view at module load.
+    from app.services.growth.handoff_social import handoff_history
+
     item = db.get(GrowthCalendarItem, row.calendar_item_id)
     account = db.get(GrowthAccount, row.account_id)
     return {
@@ -380,6 +383,7 @@ def creative_view(db: Session, tenant_id: UUID, row: GrowthCreative) -> dict:
         "item_status": item.status if item is not None else "",
         "brief": loads(item.brief_json, {}) if item is not None else {},
         "assets": [asset_out(asset) for asset in creative_assets(db, tenant_id, row.id)],
+        "social_handoffs": handoff_history(db, tenant_id, row.id),
     }
 
 

@@ -35,6 +35,7 @@ from app.schemas.growth import (
     ResolveIn,
     ReviewIn,
     SkipIn,
+    SocialHandoffIn,
     StrategyIn,
 )
 from app.services.audit import write_audit
@@ -43,6 +44,7 @@ from app.services.growth import accounts as account_service
 from app.services.growth import brand as brand_service
 from app.services.growth import creative as creative_service
 from app.services.growth import governance, history, insights, planner, publisher, recommendations
+from app.services.growth import handoff_social
 from app.services.growth import strategy as strategy_service
 from app.services.growth.attribution import attribution_report, collect_ga4
 from app.services.growth.brand_extract import normalize_url
@@ -246,6 +248,14 @@ def pause_strategy(body: PauseIn, db: Annotated[Session, Depends(get_db)], ctx: 
     return Envelope(data=strategy_service.strategy_out(row))
 
 
+@router.post("/strategy/clear-for-presenter")
+def clear_presenter_plan(db: Annotated[Session, Depends(get_db)], ctx: Annotated[AuthContext, Depends(require_permission(APPROVE))]) -> Envelope[dict]:
+    """Clear the in-force strategy and unpublished calendar so a new plan can be created live."""
+    data = strategy_service.clear_presenter_plan(db, tenant_id=ctx.tenant_id, actor_id=ctx.user.id)
+    db.commit()
+    return Envelope(data=data)
+
+
 @router.post("/events")
 def add_event(body: EventIn, db: Annotated[Session, Depends(get_db)], ctx: Annotated[AuthContext, Depends(require_permission(WRITE))]) -> Envelope[dict]:
     row = strategy_service.save_event(db, tenant_id=ctx.tenant_id, actor_id=ctx.user.id, title=body.title, kind=body.kind, starts_on=body.starts_on, ends_on=body.ends_on, details=body.details, fact_ids=body.fact_ids, source_url=body.source_url)
@@ -326,6 +336,11 @@ def review_queue(db: Annotated[Session, Depends(get_db)], ctx: Annotated[AuthCon
     return Envelope(data=creative_service.review_queue(db, ctx.tenant_id))
 
 
+@router.get("/creatives/handoff-ready")
+def handoff_ready(db: Annotated[Session, Depends(get_db)], ctx: Annotated[AuthContext, Depends(require_permission(READ))]) -> Envelope[list[dict]]:
+    return Envelope(data=handoff_social.handoff_ready(db, ctx.tenant_id))
+
+
 @router.get("/creatives/{creative_id}")
 def get_creative(creative_id: UUID, db: Annotated[Session, Depends(get_db)], ctx: Annotated[AuthContext, Depends(require_permission(READ))]) -> Envelope[dict]:
     return Envelope(data=creative_service.creative_view(db, ctx.tenant_id, creative_service.owned_creative(db, ctx.tenant_id, creative_id)))
@@ -341,6 +356,29 @@ def revise(creative_id: UUID, body: CaptionIn, db: Annotated[Session, Depends(ge
 @router.post("/creatives/{creative_id}/review")
 def review_creative(creative_id: UUID, body: ReviewIn, db: Annotated[Session, Depends(get_db)], ctx: Annotated[AuthContext, Depends(require_permission(APPROVE))]) -> Envelope[dict]:
     data = creative_service.review_creative(db, tenant_id=ctx.tenant_id, actor_id=ctx.user.id, creative_id=creative_id, decision=body.decision, note=body.note)
+    db.commit()
+    return Envelope(data=data)
+
+
+@router.post("/creatives/{creative_id}/post-via-social")
+def post_via_social(
+    creative_id: UUID,
+    body: SocialHandoffIn,
+    db: Annotated[Session, Depends(get_db)],
+    ctx: Annotated[AuthContext, Depends(require_permission(APPROVE))],
+) -> Envelope[dict]:
+    """Publish an approved Growth creative through the older organic Social Posts path."""
+    if "campaigns.write" not in ctx.permissions:
+        raise HTTPException(status_code=403, detail="campaigns.write is required to post via live Social.")
+    data = handoff_social.post_via_social(
+        db,
+        tenant_id=ctx.tenant_id,
+        actor_id=ctx.user.id,
+        creative_id=creative_id,
+        channels=body.channels,
+        confirm_live=body.confirm_live,
+        note=body.note,
+    )
     db.commit()
     return Envelope(data=data)
 

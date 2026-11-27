@@ -32,6 +32,7 @@ from app.schemas.crm import (
     LeadAssign,
     LeadAssigneeOut,
     LeadIn,
+    DealPathOut,
     LeadOut,
     LeadScoreOut,
     NBAOut,
@@ -466,6 +467,7 @@ def get_lead_assessment(
 ) -> Envelope[AssessmentOut]:
     lead = get_owned(db, Lead, ctx.tenant_id, lead_id)
     settings = get_or_create_settings(db, tenant_id=ctx.tenant_id, actor_id=ctx.user.id)
+    score_lead(db, lead, emit=False, correlation_id=ctx.correlation_id)
     decision = assess_and_store(
         db,
         tenant_id=ctx.tenant_id,
@@ -618,6 +620,32 @@ def get_lead(
     payload.native_acknowledgement = str(native.get("acknowledgement") or "")
     payload.native_review = str(native.get("review") or "")
     return Envelope(data=payload)
+
+
+@router.get("/leads/{lead_id}/deal-path", response_model=Envelope[DealPathOut])
+def get_lead_deal_path(
+    lead_id: UUID,
+    db: Annotated[Session, Depends(get_db)],
+    ctx: Annotated[AuthContext, Depends(require_permission("leads.read"))],
+) -> Envelope[DealPathOut]:
+    from app.services.showcase import deal_path_for_lead
+
+    lead = get_owned(db, Lead, ctx.tenant_id, lead_id)
+    return Envelope(data=DealPathOut.model_validate(deal_path_for_lead(db, tenant_id=ctx.tenant_id, lead=lead)))
+
+
+@router.post("/leads/{lead_id}/start-mailing", response_model=Envelope[dict])
+def start_lead_mailing(
+    lead_id: UUID,
+    db: Annotated[Session, Depends(get_db)],
+    ctx: Annotated[AuthContext, Depends(require_permission("leads.write"))],
+) -> Envelope[dict]:
+    from app.services.showcase import start_mailing_sequence
+
+    lead = get_owned(db, Lead, ctx.tenant_id, lead_id)
+    result = start_mailing_sequence(db, tenant_id=ctx.tenant_id, actor_id=ctx.user.id, lead=lead)
+    db.commit()
+    return Envelope(data=result)
 
 
 @router.post("/leads/{lead_id}/enrich", response_model=Envelope[dict])
